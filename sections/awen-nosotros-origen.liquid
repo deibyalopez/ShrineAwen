@@ -1,0 +1,247 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-nosotros-origen awen-nosotros-origen--{{ section.id }}{% if s.posicion_imagen == 'derecha' %} awen-nosotros-origen--img-derecha{% endif %}">
+  <div class="awen-nosotros-origen__contenedor">
+    <div class="awen-nosotros-origen__col-imagen">
+      {% if s.imagen %}
+        {{
+          s.imagen
+          | image_url: width: 1200
+          | image_tag:
+            class: 'awen-nosotros-origen__imagen',
+            widths: '400, 600, 800, 1000, 1200',
+            sizes: '(min-width: 750px) 45vw, 100vw'
+        }}
+      {% else %}
+        <div class="awen-nosotros-origen__placeholder">{{ 'detailed-apparel-1' | placeholder_svg_tag }}</div>
+      {% endif %}
+    </div>
+    <div class="awen-nosotros-origen__col-texto awen-scroll-reveal">
+      {% if s.eyebrow != blank %}
+        <span class="awen-nosotros-origen__eyebrow awen-scroll-reveal__item">{{ s.eyebrow }}</span>
+      {% endif %}
+      {% if s.titulo != blank %}
+        <h2 class="awen-nosotros-origen__titulo awen-scroll-reveal__item">{{ s.titulo }}</h2>
+      {% endif %}
+      {% if s.texto != blank %}
+        <p class="awen-nosotros-origen__texto awen-scroll-reveal__item">{{ s.texto }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .awen-nosotros-origen--{{ section.id }} {
+    --_ori-bg: {{ s.color_fondo }};
+    --_ori-eyebrow: {{ s.color_eyebrow }};
+    --_ori-titulo: {{ s.color_titulo }};
+    --_ori-texto: {{ s.color_texto }};
+    --_ori-radio: {{ s.radio_imagen }}px;
+    --_ori-pt: {{ s.padding_top }}px;
+    --_ori-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-nosotros-origen {
+  width: 100% !important;
+  background: var(--_ori-bg, #fcf3ed) !important;
+  padding-top: var(--_ori-pt, 80px) !important;
+  padding-bottom: var(--_ori-pb, 80px) !important;
+}
+
+.awen-nosotros-origen__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 40px !important;
+}
+
+@media (min-width: 750px) {
+  .awen-nosotros-origen__contenedor {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 64px !important;
+  }
+
+  .awen-nosotros-origen--img-derecha .awen-nosotros-origen__contenedor {
+    flex-direction: row-reverse !important;
+  }
+}
+
+.awen-nosotros-origen__col-imagen {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 750px) {
+  .awen-nosotros-origen__col-imagen {
+    width: 45% !important;
+  }
+}
+
+.awen-nosotros-origen__imagen {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: var(--_ori-radio, 16px) !important;
+  object-fit: cover !important;
+  box-shadow:
+    6px 8px 20px rgba(110, 75, 53, 0.10),
+    -4px -6px 14px rgba(255, 250, 245, 0.70) !important;
+}
+
+.awen-nosotros-origen__placeholder {
+  width: 100% !important;
+  aspect-ratio: 4/5 !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  border-radius: var(--_ori-radio, 16px) !important;
+  overflow: hidden !important;
+}
+
+.awen-nosotros-origen__col-texto {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.awen-nosotros-origen__eyebrow {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_ori-eyebrow, #c1a285) !important;
+  margin-bottom: 16px !important;
+}
+
+.awen-nosotros-origen__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 36px) !important;
+  font-weight: 700 !important;
+  color: var(--_ori-titulo, #6e4b35) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 16px !important;
+}
+
+.awen-nosotros-origen__texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_ori-texto, #936047) !important;
+  line-height: 1.65 !important;
+  margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Origen",
+  "tag": "section",
+  "class": "awen-section awen-section--nosotros-origen",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NUESTRO ORIGEN"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Desde el principio, la tierra guardó la cura."
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto",
+      "default": "Creemos que en cada planta late el aliento del Creador: su provisión perfecta, su cuidado constante, su poder para restaurar. Awen nace para devolverte ese regalo en su forma más pura, en una gota."
+    },
+    {
+      "type": "select",
+      "id": "posicion_imagen",
+      "label": "Posición de la imagen",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "izquierda"
+    },
+    {
+      "type": "range",
+      "id": "radio_imagen",
+      "label": "Radio de borde",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_eyebrow",
+      "label": "Eyebrow",
+      "default": "#c1a285"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Origen"
+    }
+  ]
+}
+{% endschema %}

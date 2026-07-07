@@ -1,0 +1,459 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-dolores awen-dolores--{{ section.id }}">
+  <div class="awen-dolores__contenedor">
+
+    {% if s.tag != blank %}
+      <span class="awen-dolores__tag">{{ s.tag }}</span>
+    {% endif %}
+
+    {% if s.titulo != blank %}
+      <h2 class="awen-dolores__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+
+    {% if s.subtitulo != blank %}
+      <p class="awen-dolores__subtitulo">{{ s.subtitulo }}</p>
+    {% endif %}
+
+    <div class="awen-dolores__grid">
+      {% for block in section.blocks %}
+        <div class="awen-dolores__tarjeta awen-dolores__tarjeta--{{ block.id }}" {{ block.shopify_attributes }}>
+          {% if block.settings.icono_tipo == 'imagen' and block.settings.icono_imagen != blank %}
+            <div class="awen-dolores__icono-circulo">
+              <span class="awen-dolores__icono" aria-hidden="true">
+                <img
+                  src="{{ block.settings.icono_imagen | image_url: width: 48 }}"
+                  alt=""
+                  loading="lazy"
+                  class="awen-dolores__icono-custom"
+                  width="24"
+                  height="24"
+                >
+              </span>
+            </div>
+          {% elsif block.settings.lucide_icono != blank %}
+            <div class="awen-dolores__icono-circulo">
+              <span class="awen-dolores__icono" aria-hidden="true">
+                <img
+                  src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+                  alt=""
+                  loading="lazy"
+                  class="awen-dolores__icono-img"
+                  width="24"
+                  height="24"
+                >
+              </span>
+            </div>
+          {% endif %}
+          {% if block.settings.titulo_tarjeta != blank %}
+            <h3 class="awen-dolores__tarjeta-titulo">{{ block.settings.titulo_tarjeta }}</h3>
+          {% endif %}
+          {% if block.settings.descripcion != blank %}
+            <p class="awen-dolores__tarjeta-texto">{{ block.settings.descripcion }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-dolores--{{ section.id }} {
+    --_dol-bg: {{ s.color_fondo_seccion }};
+    --_dol-tag: {{ s.color_tag }};
+    --_dol-titulo: {{ s.color_titulo }};
+    --_dol-subtitulo: {{ s.color_subtitulo }};
+    --_dol-tarjeta-bg: {{ s.color_fondo_tarjeta }};
+    --_dol-tarjeta-titulo: {{ s.color_titulo_tarjeta }};
+    --_dol-tarjeta-texto: {{ s.color_texto_tarjeta }};
+    --_dol-icono: {{ s.color_icono }};
+    --_dol-pt: {{ s.padding_top }}px;
+    --_dol-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-dolores {
+  width: 100% !important;
+  background: var(--_dol-bg, #fcf3ed) !important;
+  padding-top: var(--_dol-pt, 64px) !important;
+  padding-bottom: var(--_dol-pb, 64px) !important;
+}
+
+.awen-dolores__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-dolores__tag {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_dol-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_dol-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_dol-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-dolores__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(22px, 3.5vw, 32px) !important;
+  font-weight: 700 !important;
+  color: var(--_dol-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 12px !important;
+  max-width: 680px !important;
+}
+
+.awen-dolores__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: clamp(14px, 1.8vw, 16px) !important;
+  font-weight: 400 !important;
+  color: var(--_dol-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 40px !important;
+  max-width: 580px !important;
+}
+
+.awen-dolores__grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 750px) {
+  .awen-dolores__grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 18px !important;
+  }
+}
+
+.awen-dolores__tarjeta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: 24px 20px !important;
+  border-radius: 16px !important;
+  background: var(--_dol-tarjeta-bg, #f4e8e1) !important;
+  border: 1px solid rgba(193, 162, 133, 0.18) !important;
+  box-shadow:
+    4px 5px 12px rgba(110, 75, 53, 0.08),
+    -3px -4px 10px rgba(255, 250, 245, 0.70) !important;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-dolores__tarjeta:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    6px 8px 20px rgba(110, 75, 53, 0.12),
+    -4px -6px 14px rgba(255, 250, 245, 0.75) !important;
+}
+
+.awen-dolores__icono-circulo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  background: var(--_dol-tarjeta-bg, #f4e8e1) !important;
+  box-shadow:
+    inset 3px 3px 6px rgba(110, 75, 53, 0.12),
+    inset -3px -3px 6px rgba(255, 250, 245, 0.80),
+    2px 2px 5px rgba(110, 75, 53, 0.06),
+    -2px -2px 4px rgba(255, 250, 245, 0.50) !important;
+  margin-bottom: 16px !important;
+}
+
+.awen-dolores__icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.awen-dolores__icono-svg {
+  width: 22px !important;
+  height: 22px !important;
+  fill: none !important;
+  stroke: var(--_dol-icono, #6e4b35) !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-dolores__icono-custom {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+}
+
+.awen-dolores__tarjeta-titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--_dol-tarjeta-titulo, #6e4b35) !important;
+  line-height: 1.3 !important;
+  margin: 0 0 8px !important;
+}
+
+.awen-dolores__tarjeta-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--_dol-tarjeta-texto, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initDolores(seccion) {
+    if (!seccion || seccion._awenDoloresInit) return;
+    seccion._awenDoloresInit = true;
+    var imgs = seccion.querySelectorAll('.awen-dolores__icono-img');
+    imgs.forEach(function (img) {
+      fetch(img.src)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var d = document.createElement('div');
+          d.innerHTML = t.trim();
+          var svg = d.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          svg.classList.add('awen-dolores__icono-svg');
+          img.parentNode.replaceChild(svg, img);
+        });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-dolores');
+    Array.prototype.forEach.call(secciones, initDolores);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Dolores",
+  "tag": "section",
+  "class": "awen-section awen-section--dolores",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "¿TE SUENA FAMILIAR?"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "No es falta de actitud. Es tu cortisol."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo",
+      "default": "El estrés dispara tu cortisol… y tu cuerpo lleva años pagando la cuenta."
+    },
+    {
+      "type": "header",
+      "content": "Colores — Sección"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo_seccion",
+      "label": "Fondo de la sección",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Tarjetas"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo_tarjeta",
+      "label": "Fondo de tarjeta",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Ícono",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo_tarjeta",
+      "label": "Título de tarjeta",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto_tarjeta",
+      "label": "Texto de tarjeta",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tarjeta",
+      "name": "Tarjeta de dolor",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icono_tipo",
+          "label": "Tipo de ícono",
+          "options": [
+            { "value": "lucide", "label": "Lucide (nombre)" },
+            { "value": "imagen", "label": "Imagen / SVG" }
+          ],
+          "default": "lucide"
+        },
+        {
+          "type": "text",
+          "id": "lucide_icono",
+          "label": "Nombre del ícono Lucide",
+          "default": "flame",
+          "info": "Ej: flame, brain, moon, wind, heart-crack, shield-alert. Ver todos en lucide.dev"
+        },
+        {
+          "type": "image_picker",
+          "id": "icono_imagen",
+          "label": "Imagen del ícono (si usas imagen/SVG)"
+        },
+        {
+          "type": "text",
+          "id": "titulo_tarjeta",
+          "label": "Título",
+          "default": "Vives en alerta"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion",
+          "label": "Descripción",
+          "default": "Sientes que algo malo va a pasar, aunque no haya razón. Tu cuerpo no se apaga nunca."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Dolores",
+      "blocks": [
+        {
+          "type": "tarjeta",
+          "settings": {
+            "lucide_icono": "flame",
+            "titulo_tarjeta": "Vives en alerta",
+            "descripcion": "Sientes que algo malo va a pasar, aunque no haya razón. Tu cuerpo no se apaga nunca."
+          }
+        },
+        {
+          "type": "tarjeta",
+          "settings": {
+            "lucide_icono": "brain",
+            "titulo_tarjeta": "El nudo en el pecho y el \"no doy más\"",
+            "descripcion": "Esa opresión que no se va y una mente que no para. Eres mamá, pareja, empleada, todo… y sientes que ya no puedes con todo."
+          }
+        },
+        {
+          "type": "tarjeta",
+          "settings": {
+            "lucide_icono": "moon",
+            "titulo_tarjeta": "Otra noche sin dormir",
+            "descripcion": "Te despiertas a las 3 a.m. con el corazón a mil y al otro día arrastras el cansancio."
+          }
+        },
+        {
+          "type": "tarjeta",
+          "settings": {
+            "lucide_icono": "wind",
+            "titulo_tarjeta": "Hinchada y pesada",
+            "descripcion": "Te ves la barriga y la cara más infladas… y no entiendes por qué, aunque comas bien."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

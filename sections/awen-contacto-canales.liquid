@@ -1,0 +1,272 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-contacto-canales awen-contacto-canales--{{ section.id }}">
+  <div class="awen-contacto-canales__contenedor">
+
+    <a href="{{ s.wa_url }}" target="_blank" rel="noopener" class="awen-contacto-canales__wa-card">
+      <div class="awen-contacto-canales__wa-icono">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zm-5.42 7.4A9.87 9.87 0 0 1 7 20.15l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89a9.87 9.87 0 0 1 7 2.9 9.87 9.87 0 0 1 2.9 7.02c0 5.46-4.44 9.9-9.9 9.9zm8.41-18.31A11.82 11.82 0 0 0 12.05.18C5.5.18.16 5.5.16 12.05c0 2.1.55 4.14 1.58 5.95L0 24l6.16-1.62a11.82 11.82 0 0 0 5.89 1.58c6.55 0 11.89-5.32 11.89-11.87a11.82 11.82 0 0 0-3.48-8.42z"/></svg>
+      </div>
+      <div class="awen-contacto-canales__wa-textos">
+        <strong class="awen-contacto-canales__wa-titulo">{{ s.wa_titulo }}</strong>
+        <span class="awen-contacto-canales__wa-apoyo">{{ s.wa_apoyo }}</span>
+      </div>
+      <span class="awen-contacto-canales__wa-boton">{{ s.wa_boton }}</span>
+    </a>
+
+    <div class="awen-contacto-canales__secundarios">
+      {% if s.email != blank %}
+        <a href="mailto:{{ s.email }}" class="awen-contacto-canales__item">
+          <div class="awen-contacto-canales__item-icono">
+            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" class="awen-contacto-canales__item-icono-img" width="20" height="20" loading="lazy">
+          </div>
+          <div class="awen-contacto-canales__item-textos">
+            <strong class="awen-contacto-canales__item-label">Email</strong>
+            <span class="awen-contacto-canales__item-valor">{{ s.email }}</span>
+          </div>
+        </a>
+      {% endif %}
+
+      <div class="awen-contacto-canales__item awen-contacto-canales__item--redes">
+        <div class="awen-contacto-canales__item-icono">
+          <img src="https://unpkg.com/lucide-static@latest/icons/share-2.svg" alt="" class="awen-contacto-canales__item-icono-img" width="20" height="20" loading="lazy">
+        </div>
+        <div class="awen-contacto-canales__item-textos">
+          <strong class="awen-contacto-canales__item-label">Síguenos</strong>
+          <div class="awen-contacto-canales__redes">
+            {% if s.instagram != blank %}<a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+            {% if s.facebook != blank %}<a href="{{ s.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+            {% if s.tiktok != blank %}<a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if s.horario != blank %}
+      <p class="awen-contacto-canales__horario">{{ s.horario }}</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .awen-contacto-canales--{{ section.id }} {
+    --_cc-bg: {{ s.color_fondo }};
+    --_cc-pt: {{ s.padding_top }}px;
+    --_cc-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-contacto-canales {
+  width: 100% !important;
+  background: var(--_cc-bg, #fcf3ed) !important;
+  padding: var(--_cc-pt, 64px) 20px var(--_cc-pb, 64px) !important;
+}
+
+.awen-contacto-canales__contenedor {
+  max-width: 680px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+.awen-contacto-canales__wa-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  width: 100% !important;
+  padding: 24px 28px !important;
+  border-radius: 20px !important;
+  background: #25D366 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 8px 24px rgba(37, 211, 102, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 260ms ease, box-shadow 260ms ease !important;
+}
+
+.awen-contacto-canales__wa-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 12px 32px rgba(37, 211, 102, 0.30),
+    0 4px 12px rgba(0, 0, 0, 0.10) !important;
+}
+
+.awen-contacto-canales__wa-icono {
+  flex-shrink: 0 !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-radius: 50% !important;
+}
+
+.awen-contacto-canales__wa-icono svg { color: #fff !important; }
+
+.awen-contacto-canales__wa-textos {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.awen-contacto-canales__wa-titulo { font-size: 16px !important; font-weight: 700 !important; }
+.awen-contacto-canales__wa-apoyo { font-size: 13px !important; font-weight: 400 !important; opacity: 0.85 !important; }
+
+.awen-contacto-canales__wa-boton {
+  flex-shrink: 0 !important;
+  padding: 10px 20px !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 599px) {
+  .awen-contacto-canales__wa-card { flex-wrap: wrap !important; }
+  .awen-contacto-canales__wa-boton { width: 100% !important; text-align: center !important; margin-top: 8px !important; }
+}
+
+.awen-contacto-canales__secundarios {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 600px) {
+  .awen-contacto-canales__secundarios { flex-direction: row !important; gap: 16px !important; }
+}
+
+.awen-contacto-canales__item {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 18px 20px !important;
+  border-radius: 16px !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  box-shadow:
+    4px 5px 12px rgba(110, 75, 53, 0.06),
+    -3px -4px 10px rgba(255, 250, 245, 0.60) !important;
+}
+
+a.awen-contacto-canales__item:hover {
+  box-shadow:
+    5px 6px 16px rgba(110, 75, 53, 0.10),
+    -4px -5px 12px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-contacto-canales__item-icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  box-shadow:
+    inset 2px 2px 5px rgba(110, 75, 53, 0.10),
+    inset -2px -2px 5px rgba(255, 250, 245, 0.70),
+    2px 2px 4px rgba(110, 75, 53, 0.05),
+    -1px -1px 3px rgba(255, 250, 245, 0.40) !important;
+}
+
+.awen-contacto-canales__item-icono-svg {
+  width: 18px !important; height: 18px !important;
+  fill: none !important; stroke: #6e4b35 !important;
+  stroke-width: 1.5 !important; stroke-linecap: round !important; stroke-linejoin: round !important;
+}
+
+.awen-contacto-canales__item-label { font-size: 14px !important; font-weight: 700 !important; color: #6e4b35 !important; display: block !important; }
+.awen-contacto-canales__item-valor { font-size: 13px !important; color: #936047 !important; }
+
+.awen-contacto-canales__redes {
+  display: flex !important; gap: 8px !important; flex-wrap: wrap !important; margin-top: 2px !important;
+}
+
+.awen-contacto-canales__redes a {
+  font-size: 13px !important; color: #936047 !important; text-decoration: underline !important;
+  transition: color 200ms ease !important;
+}
+
+.awen-contacto-canales__redes a:hover { color: #6e4b35 !important; }
+
+.awen-contacto-canales__horario {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 12px !important; color: #c1a285 !important;
+  text-align: center !important; margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initCanales(sec) {
+    if (!sec || sec._awenCcInit) return;
+    sec._awenCcInit = true;
+    sec.querySelectorAll('.awen-contacto-canales__item-icono-img').forEach(function (img) {
+      fetch(img.src).then(function (r) { return r.text(); }).then(function (t) {
+        var d = document.createElement('div'); d.innerHTML = t.trim();
+        var svg = d.querySelector('svg'); if (!svg) return;
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.classList.add('awen-contacto-canales__item-icono-svg');
+        img.parentNode.replaceChild(svg, img);
+      });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-contacto-canales');
+    Array.prototype.forEach.call(secciones, initCanales);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Contacto canales",
+  "tag": "section",
+  "class": "awen-section awen-section--contacto-canales",
+  "settings": [
+    { "type": "header", "content": "WhatsApp" },
+    { "type": "text", "id": "wa_titulo", "label": "Título", "default": "Escríbenos por WhatsApp" },
+    { "type": "text", "id": "wa_apoyo", "label": "Apoyo", "default": "Respondemos rápido, de persona a persona." },
+    { "type": "text", "id": "wa_boton", "label": "Texto del botón", "default": "Abrir WhatsApp" },
+    { "type": "url", "id": "wa_url", "label": "URL WhatsApp" },
+    { "type": "header", "content": "Email" },
+    { "type": "text", "id": "email", "label": "Email", "default": "awenbotic@gmail.com" },
+    { "type": "header", "content": "Redes sociales" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" },
+    { "type": "header", "content": "Horario" },
+    { "type": "text", "id": "horario", "label": "Horario", "default": "Atendemos de lunes a sábado, 9 a.m. – 6 p.m." },
+    { "type": "header", "content": "Colores y espaciado" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#fcf3ed" },
+    { "type": "range", "id": "padding_top", "label": "Superior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Inferior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Awen · Contacto canales" }]
+}
+{% endschema %}

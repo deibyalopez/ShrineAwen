@@ -1,0 +1,1300 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign altura_movil = s.altura_movil | default: 560
+  assign altura_desktop = s.altura_desktop | default: 720
+  assign ancho_max = s.ancho_max_contenido | default: 720
+  assign pad_h_movil = s.pad_h_movil | default: 24
+  assign pad_v_movil = s.pad_v_movil | default: 28
+  assign pad_h_desktop = s.pad_h_desktop | default: 96
+  assign pad_v_desktop = s.pad_v_desktop | default: 64
+  assign velo_color = s.velo_color | default: '#3a2516'
+  assign velo_opacidad = s.velo_opacidad | default: 30
+  assign duracion_transicion = s.duracion_transicion | default: 800
+  assign intervalo_autoplay = s.intervalo_autoplay | default: 6
+  assign visible_movil = s.visible_movil
+  assign visible_desktop = s.visible_desktop
+-%}
+
+{%- liquid
+  assign primer_block = section.blocks | first
+  if primer_block
+    assign preload_img = primer_block.settings.imagen
+    assign preload_img_mov = primer_block.settings.imagen_movil | default: preload_img
+  endif
+-%}
+
+{%- if preload_img -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_img | image_url: width: 1500 }}"
+    imagesrcset="{{ preload_img | image_url: width: 1100 }} 1100w, {{ preload_img | image_url: width: 1500 }} 1500w, {{ preload_img | image_url: width: 2000 }} 2000w"
+    imagesizes="100vw"
+    media="(min-width: 750px)"
+    fetchpriority="high"
+  >
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_img_mov | image_url: width: 750 }}"
+    imagesrcset="{{ preload_img_mov | image_url: width: 500 }} 500w, {{ preload_img_mov | image_url: width: 750 }} 750w, {{ preload_img_mov | image_url: width: 1100 }} 1100w"
+    imagesizes="100vw"
+    media="(max-width: 749px)"
+    fetchpriority="high"
+  >
+{%- endif -%}
+
+{%- capture clases_seccion -%}
+awen-slider-hero
+{% if s.altura_completa_desktop %} awen-slider-hero--completa{% endif %}
+{% unless visible_movil %} awen-slider-hero--oculta-movil{% endunless %}
+{% unless visible_desktop %} awen-slider-hero--oculta-desktop{% endunless %}
+{%- endcapture -%}
+
+<section
+  class="{{ clases_seccion | strip_newlines | strip }} color-{{ s.esquema_color }}"
+  id="awen-slider-hero-{{ uid }}"
+  data-awen-slider
+  data-autoplay="{{ s.autoplay }}"
+  data-intervalo="{{ intervalo_autoplay }}"
+  data-velocidad="{{ duracion_transicion }}"
+  aria-roledescription="carrusel"
+  aria-label="{{ s.etiqueta_aria | default: 'Carrusel destacado' | escape }}"
+  style="
+    --awen-sh-altura-movil: {{ altura_movil }}px;
+    --awen-sh-altura-desktop: {{ altura_desktop }}px;
+    --awen-sh-ancho-max: {{ ancho_max }}px;
+    --awen-sh-pad-h-movil: {{ pad_h_movil }}px;
+    --awen-sh-pad-v-movil: {{ pad_v_movil }}px;
+    --awen-sh-pad-h-desktop: {{ pad_h_desktop }}px;
+    --awen-sh-pad-v-desktop: {{ pad_v_desktop }}px;
+    --awen-sh-velo-color: {{ velo_color }};
+    --awen-sh-velo-opacidad: {{ velo_opacidad | divided_by: 100.0 }};
+    --awen-sh-duracion: {{ duracion_transicion }}ms;
+    --awen-sh-padding-top: {{ s.padding_top }}px;
+    --awen-sh-padding-bottom: {{ s.padding_bottom }}px;
+  ">
+
+  <div class="awen-slider-hero__contenedor">
+    <div class="awen-slider-hero__diapositivas" aria-live="polite">
+
+      {%- for block in section.blocks -%}
+        {%- assign img = block.settings.imagen -%}
+        {%- assign img_mov = block.settings.imagen_movil | default: img -%}
+        {%- assign focal = img.presentation.focal_point | default: 'center center' -%}
+        {%- assign focal_mov = img_mov.presentation.focal_point | default: 'center center' -%}
+        {%- assign velo_block = velo_opacidad -%}
+        {%- if block.settings.velo_override -%}
+          {%- assign velo_block = block.settings.velo_opacidad_block -%}
+        {%- endif -%}
+        {%- assign alineacion_h_block = block.settings.alineacion_h | default: 'heredar' -%}
+        {%- if alineacion_h_block == 'heredar' -%}
+          {%- assign alineacion_h_block = s.alineacion_horizontal -%}
+        {%- endif -%}
+
+        <article
+          class="awen-slider-hero__diapositiva awen-slider-hero__diapositiva--{{ block.settings.color_texto }} awen-slider-hero__diapositiva--h-{{ alineacion_h_block }} awen-slider-hero__diapositiva--v-{{ s.alineacion_vertical }}{% if forloop.first %} awen-slider-hero__diapositiva--activa{% endif %}"
+          data-indice="{{ forloop.index0 }}"
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label="{{ forloop.index }} de {{ section.blocks.size }}"
+          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+          style="--awen-sh-velo-opacidad-slide: {{ velo_block | divided_by: 100.0 }};"
+          {{ block.shopify_attributes }}>
+
+          {%- if img != blank -%}
+            <picture class="awen-slider-hero__imagen">
+              <source
+                media="(min-width: 750px)"
+                srcset="{{ img | image_url: width: 1100 }} 1100w, {{ img | image_url: width: 1500 }} 1500w, {{ img | image_url: width: 2000 }} 2000w, {{ img | image_url: width: 2800 }} 2800w"
+                sizes="100vw">
+              <img
+                src="{{ img_mov | image_url: width: 900 }}"
+                srcset="{{ img_mov | image_url: width: 500 }} 500w, {{ img_mov | image_url: width: 750 }} 750w, {{ img_mov | image_url: width: 1100 }} 1100w"
+                sizes="100vw"
+                alt="{{ img.alt | default: block.settings.titulo | escape }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                {% if forloop.first %}fetchpriority="high"{% endif %}
+                width="{{ img.width }}"
+                height="{{ img.height }}"
+                style="object-position: {{ focal }};">
+            </picture>
+          {%- else -%}
+            <div class="awen-slider-hero__imagen awen-slider-hero__imagen--placeholder">
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'awen-slider-hero__placeholder-svg' }}
+            </div>
+          {%- endif -%}
+
+          <div class="awen-slider-hero__velo"></div>
+
+          <div class="awen-slider-hero__contenido">
+            <div class="awen-slider-hero__contenido-interior">
+              {%- if block.settings.antetitulo != blank -%}
+                <span class="awen-slider-hero__antetitulo">{{ block.settings.antetitulo | escape }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.titulo != blank -%}
+                <h2 class="awen-slider-hero__titulo">{{ block.settings.titulo }}</h2>
+              {%- endif -%}
+
+              {%- if block.settings.subtitulo != blank -%}
+                <div class="awen-slider-hero__subtitulo">{{ block.settings.subtitulo }}</div>
+              {%- endif -%}
+
+              {%- if block.settings.boton_texto_1 != blank or block.settings.boton_texto_2 != blank -%}
+                <div class="awen-slider-hero__acciones">
+                  {%- if block.settings.boton_texto_1 != blank -%}
+                    <a
+                      href="{{ block.settings.boton_url_1 | default: '#' }}"
+                      class="awen-slider-hero__boton awen-slider-hero__boton--{{ block.settings.boton_estilo_1 }}">
+                      <span class="awen-slider-hero__boton-texto">{{ block.settings.boton_texto_1 | escape }}</span>
+                      {%- if block.settings.boton_estilo_1 == 'contorno' -%}
+                        <span class="awen-slider-hero__boton-flecha" aria-hidden="true">→</span>
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+
+                  {%- if block.settings.boton_texto_2 != blank -%}
+                    <a
+                      href="{{ block.settings.boton_url_2 | default: '#' }}"
+                      class="awen-slider-hero__boton awen-slider-hero__boton--{{ block.settings.boton_estilo_2 }}">
+                      <span class="awen-slider-hero__boton-texto">{{ block.settings.boton_texto_2 | escape }}</span>
+                      {%- if block.settings.boton_estilo_2 == 'contorno' -%}
+                        <span class="awen-slider-hero__boton-flecha" aria-hidden="true">→</span>
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+        </article>
+      {%- endfor -%}
+
+      {%- if section.blocks.size == 0 -%}
+        <article class="awen-slider-hero__diapositiva awen-slider-hero__diapositiva--activa awen-slider-hero__diapositiva--claro awen-slider-hero__diapositiva--h-centro awen-slider-hero__diapositiva--v-centro">
+          <div class="awen-slider-hero__imagen awen-slider-hero__imagen--placeholder">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'awen-slider-hero__placeholder-svg' }}
+          </div>
+          <div class="awen-slider-hero__velo"></div>
+          <div class="awen-slider-hero__contenido">
+            <div class="awen-slider-hero__contenido-interior">
+              <span class="awen-slider-hero__antetitulo">Añade tu primera diapositiva</span>
+              <h2 class="awen-slider-hero__titulo">Tu carrusel empieza aquí.</h2>
+            </div>
+          </div>
+        </article>
+      {%- endif -%}
+
+    </div>
+
+    {%- if s.mostrar_flechas and section.blocks.size > 1 -%}
+      <button
+        type="button"
+        class="awen-slider-hero__flecha awen-slider-hero__flecha--anterior"
+        data-direccion="anterior"
+        aria-label="Diapositiva anterior">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="awen-slider-hero__flecha awen-slider-hero__flecha--siguiente"
+        data-direccion="siguiente"
+        aria-label="Siguiente diapositiva">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    {%- endif -%}
+
+    {%- if s.mostrar_puntos and section.blocks.size > 1 -%}
+      <div class="awen-slider-hero__puntos" role="tablist" aria-label="Selección de diapositiva">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="awen-slider-hero__punto{% if forloop.first %} awen-slider-hero__punto--activo{% endif %}"
+            data-indice="{{ forloop.index0 }}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-label="Ir a la diapositiva {{ forloop.index }}">
+            <span class="awen-slider-hero__punto-linea"></span>
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% stylesheet %}
+.awen-slider-hero {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  padding-top: var(--awen-sh-padding-top, 0px) !important;
+  padding-bottom: var(--awen-sh-padding-bottom, 0px) !important;
+  background: var(--awen-main-bg, #fcf3ed) !important;
+  overflow: hidden !important;
+  font-family: var(--font-body, inherit) !important;
+}
+
+.awen-slider-hero *,
+.awen-slider-hero *::before,
+.awen-slider-hero *::after {
+  box-sizing: border-box !important;
+}
+
+.awen-slider-hero--oculta-movil {
+  display: none !important;
+}
+
+.awen-slider-hero__contenedor {
+  position: relative !important;
+  width: 100% !important;
+  height: var(--awen-sh-altura-movil, 560px) !important;
+  overflow: hidden !important;
+}
+
+.awen-slider-hero__diapositivas {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.awen-slider-hero__diapositiva {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition:
+    opacity var(--awen-sh-duracion, 800ms) cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0s linear var(--awen-sh-duracion, 800ms) !important;
+  z-index: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.awen-slider-hero__diapositiva--activa {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+  transition:
+    opacity var(--awen-sh-duracion, 800ms) cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0s !important;
+}
+
+.awen-slider-hero__imagen {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  z-index: 1 !important;
+}
+
+.awen-slider-hero__imagen img,
+.awen-slider-hero__imagen--placeholder svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.awen-slider-hero__imagen--placeholder {
+  background: var(--awen-soft-bg, #e8d6ca) !important;
+}
+
+.awen-slider-hero__velo {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--awen-sh-velo-color, #3a2516) !important;
+  opacity: var(--awen-sh-velo-opacidad-slide, var(--awen-sh-velo-opacidad, 0.3)) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.awen-slider-hero__contenido {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  padding: var(--awen-sh-pad-v-movil, 28px) var(--awen-sh-pad-h-movil, 24px) !important;
+}
+
+.awen-slider-hero__contenido-interior {
+  width: 100% !important;
+  max-width: var(--awen-sh-ancho-max, 720px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+.awen-slider-hero__diapositiva--h-izquierda .awen-slider-hero__contenido { justify-content: flex-start !important; text-align: left !important; }
+.awen-slider-hero__diapositiva--h-centro .awen-slider-hero__contenido { justify-content: center !important; text-align: center !important; }
+.awen-slider-hero__diapositiva--h-derecha .awen-slider-hero__contenido { justify-content: flex-end !important; text-align: right !important; }
+
+.awen-slider-hero__diapositiva--h-centro .awen-slider-hero__contenido-interior { align-items: center !important; margin-inline: auto !important; }
+.awen-slider-hero__diapositiva--h-derecha .awen-slider-hero__contenido-interior { align-items: flex-end !important; margin-left: auto !important; }
+
+.awen-slider-hero__diapositiva--v-arriba .awen-slider-hero__contenido { align-items: flex-start !important; }
+.awen-slider-hero__diapositiva--v-centro .awen-slider-hero__contenido { align-items: center !important; }
+.awen-slider-hero__diapositiva--v-abajo .awen-slider-hero__contenido { align-items: flex-end !important; }
+
+.awen-slider-hero__antetitulo {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+.awen-slider-hero__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-weight: 500 !important;
+  font-size: clamp(34px, 7vw, 44px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+  text-wrap: balance !important;
+}
+
+.awen-slider-hero__titulo em,
+.awen-slider-hero__titulo i {
+  font-style: italic !important;
+  font-weight: 400 !important;
+  opacity: 0.85 !important;
+}
+
+.awen-slider-hero__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  max-width: 560px !important;
+  margin: 0 !important;
+  text-wrap: pretty !important;
+}
+
+.awen-slider-hero__subtitulo p {
+  margin: 0 0 8px !important;
+}
+
+.awen-slider-hero__subtitulo p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.awen-slider-hero__acciones {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-top: 8px !important;
+}
+
+.awen-slider-hero__diapositiva--h-centro .awen-slider-hero__acciones { justify-content: center !important; }
+.awen-slider-hero__diapositiva--h-derecha .awen-slider-hero__acciones { justify-content: flex-end !important; }
+
+.awen-slider-hero__diapositiva--claro .awen-slider-hero__antetitulo,
+.awen-slider-hero__diapositiva--claro .awen-slider-hero__titulo,
+.awen-slider-hero__diapositiva--claro .awen-slider-hero__subtitulo {
+  color: #fcf3ed !important;
+}
+
+.awen-slider-hero__diapositiva--claro .awen-slider-hero__antetitulo {
+  color: rgba(252, 243, 237, 0.78) !important;
+}
+
+.awen-slider-hero__diapositiva--oscuro .awen-slider-hero__antetitulo,
+.awen-slider-hero__diapositiva--oscuro .awen-slider-hero__titulo,
+.awen-slider-hero__diapositiva--oscuro .awen-slider-hero__subtitulo {
+  color: var(--awen-primary-dark, #6e4b35) !important;
+}
+
+.awen-slider-hero__diapositiva--oscuro .awen-slider-hero__antetitulo {
+  color: var(--awen-secondary, #936047) !important;
+}
+
+.awen-slider-hero__diapositiva--activa .awen-slider-hero__antetitulo {
+  animation: awen-sh-fade-up 680ms cubic-bezier(0.22, 0.61, 0.36, 1) 120ms both !important;
+}
+
+.awen-slider-hero__diapositiva--activa .awen-slider-hero__titulo {
+  animation: awen-sh-fade-up 760ms cubic-bezier(0.22, 0.61, 0.36, 1) 240ms both !important;
+}
+
+.awen-slider-hero__diapositiva--activa .awen-slider-hero__subtitulo {
+  animation: awen-sh-fade-up 760ms cubic-bezier(0.22, 0.61, 0.36, 1) 380ms both !important;
+}
+
+.awen-slider-hero__diapositiva--activa .awen-slider-hero__acciones {
+  animation: awen-sh-fade-up 720ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms both !important;
+}
+
+@keyframes awen-sh-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.awen-slider-hero__boton {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 14px 26px !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  will-change: transform, box-shadow !important;
+}
+
+.awen-slider-hero__boton--principal {
+  background: var(--awen-primary-dark, #6e4b35) !important;
+  color: #fcf3ed !important;
+  box-shadow:
+    0 10px 22px rgba(60, 38, 22, 0.28),
+    0 4px 10px rgba(60, 38, 22, 0.16),
+    inset 0 1px 0 rgba(255, 250, 245, 0.22) !important;
+}
+
+.awen-slider-hero__boton--principal:hover {
+  box-shadow:
+    0 14px 28px rgba(60, 38, 22, 0.34),
+    0 6px 14px rgba(60, 38, 22, 0.18),
+    inset 0 1px 0 rgba(255, 250, 245, 0.28) !important;
+  transform: translateY(-1px) !important;
+}
+
+.awen-slider-hero__boton--principal:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(255, 250, 245, 0.10) !important;
+}
+
+.awen-slider-hero__boton--crema {
+  background: #fcf3ed !important;
+  color: var(--awen-primary-dark, #6e4b35) !important;
+  box-shadow:
+    4px 5px 12px rgba(60, 38, 22, 0.18),
+    -2px -3px 8px rgba(255, 250, 245, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.awen-slider-hero__boton--crema:hover {
+  background: #fff8f2 !important;
+  transform: translateY(-1px) !important;
+  box-shadow:
+    6px 8px 18px rgba(60, 38, 22, 0.22),
+    -3px -4px 10px rgba(255, 250, 245, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+.awen-slider-hero__boton--crema:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    inset 3px 4px 10px rgba(110, 75, 53, 0.18),
+    inset -2px -2px 6px rgba(255, 250, 245, 0.5) !important;
+}
+
+.awen-slider-hero__boton--contorno {
+  background: transparent !important;
+  color: #fcf3ed !important;
+  padding: 14px 8px !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -1px 0 0 currentColor !important;
+}
+
+.awen-slider-hero__diapositiva--oscuro .awen-slider-hero__boton--contorno {
+  color: var(--awen-primary-dark, #6e4b35) !important;
+}
+
+.awen-slider-hero__boton--contorno:hover {
+  transform: translateX(2px) !important;
+  box-shadow: inset 0 -1.5px 0 0 currentColor !important;
+}
+
+.awen-slider-hero__boton-flecha {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-slider-hero__boton:hover .awen-slider-hero__boton-flecha {
+  transform: translateX(3px) !important;
+}
+
+.awen-slider-hero__flecha {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 5 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(252, 243, 237, 0.92) !important;
+  color: var(--awen-primary-dark, #6e4b35) !important;
+  cursor: pointer !important;
+  box-shadow:
+    4px 5px 12px rgba(60, 38, 22, 0.18),
+    -2px -3px 8px rgba(255, 250, 245, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-slider-hero__flecha svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+
+.awen-slider-hero__flecha--anterior { left: 16px !important; }
+.awen-slider-hero__flecha--siguiente { right: 16px !important; }
+
+.awen-slider-hero__flecha:hover {
+  background: #fff8f2 !important;
+  transform: translateY(calc(-50% - 1px)) !important;
+  box-shadow:
+    6px 8px 18px rgba(60, 38, 22, 0.22),
+    -3px -4px 10px rgba(255, 250, 245, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.awen-slider-hero__flecha:active {
+  transform: translateY(-50%) !important;
+  box-shadow:
+    inset 3px 4px 10px rgba(110, 75, 53, 0.20),
+    inset -2px -2px 6px rgba(255, 250, 245, 0.55) !important;
+}
+
+.awen-slider-hero__flecha:focus-visible {
+  outline: 2px solid var(--awen-primary-dark, #6e4b35) !important;
+  outline-offset: 3px !important;
+}
+
+.awen-slider-hero__puntos {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 24px !important;
+  z-index: 5 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.awen-slider-hero__punto {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.awen-slider-hero__punto-linea {
+  display: block !important;
+  width: 24px !important;
+  height: 2px !important;
+  background: rgba(252, 243, 237, 0.55) !important;
+  border-radius: 2px !important;
+  transition:
+    width 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-slider-hero__punto:hover .awen-slider-hero__punto-linea {
+  background: rgba(252, 243, 237, 0.85) !important;
+}
+
+.awen-slider-hero__punto--activo .awen-slider-hero__punto-linea {
+  width: 40px !important;
+  background: #fcf3ed !important;
+}
+
+.awen-slider-hero__punto:focus-visible {
+  outline: 2px solid #fcf3ed !important;
+  outline-offset: 4px !important;
+  border-radius: 4px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awen-slider-hero__diapositiva,
+  .awen-slider-hero__diapositiva--activa .awen-slider-hero__antetitulo,
+  .awen-slider-hero__diapositiva--activa .awen-slider-hero__titulo,
+  .awen-slider-hero__diapositiva--activa .awen-slider-hero__subtitulo,
+  .awen-slider-hero__diapositiva--activa .awen-slider-hero__acciones {
+    animation: none !important;
+    transition: opacity 200ms linear !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 750px) {
+  .awen-slider-hero--oculta-movil { display: block !important; }
+  .awen-slider-hero__contenedor { height: var(--awen-sh-altura-desktop, 720px) !important; }
+  .awen-slider-hero--completa .awen-slider-hero__contenedor { height: 100vh !important; min-height: 600px !important; }
+  .awen-slider-hero__contenido { padding: var(--awen-sh-pad-v-desktop, 64px) var(--awen-sh-pad-h-desktop, 96px) !important; }
+  .awen-slider-hero__titulo { font-size: clamp(44px, 5.2vw, 76px) !important; }
+  .awen-slider-hero__subtitulo { font-size: 19px !important; }
+  .awen-slider-hero__antetitulo { font-size: 12px !important; }
+  .awen-slider-hero__contenido-interior { gap: 28px !important; }
+  .awen-slider-hero__flecha { display: inline-flex !important; }
+  .awen-slider-hero__flecha--anterior { left: 32px !important; }
+  .awen-slider-hero__flecha--siguiente { right: 32px !important; }
+  .awen-slider-hero__puntos { bottom: 36px !important; gap: 14px !important; }
+}
+
+@media (min-width: 990px) {
+  .awen-slider-hero--oculta-desktop { display: none !important; }
+  .awen-slider-hero__flecha { width: 52px !important; height: 52px !important; }
+  .awen-slider-hero__flecha--anterior { left: 48px !important; }
+  .awen-slider-hero__flecha--siguiente { right: 48px !important; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var SELECTOR_SECCION = '[data-awen-slider]';
+  var SELECTOR_DIAPOSITIVA = '.awen-slider-hero__diapositiva';
+  var SELECTOR_PUNTO = '.awen-slider-hero__punto';
+  var SELECTOR_FLECHA = '.awen-slider-hero__flecha';
+
+  function reducirMovimiento() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function initSlider(seccion) {
+    if (!seccion || seccion._awenSliderInit) return;
+    seccion._awenSliderInit = true;
+
+    var diapositivas = Array.prototype.slice.call(seccion.querySelectorAll(SELECTOR_DIAPOSITIVA));
+    if (diapositivas.length === 0) return;
+
+    var puntos = Array.prototype.slice.call(seccion.querySelectorAll(SELECTOR_PUNTO));
+    var flechas = Array.prototype.slice.call(seccion.querySelectorAll(SELECTOR_FLECHA));
+
+    var estado = {
+      indice: 0,
+      total: diapositivas.length,
+      autoplay: seccion.getAttribute('data-autoplay') === 'true',
+      intervalo: parseInt(seccion.getAttribute('data-intervalo'), 10) * 1000 || 6000,
+      timer: null,
+      pausado: false,
+      tocando: false,
+      inicioX: 0,
+      inicioY: 0,
+      deltaX: 0
+    };
+
+    function irA(nuevoIndice, forzarAnimacion) {
+      if (nuevoIndice === estado.indice && !forzarAnimacion) return;
+      var anterior = estado.indice;
+      estado.indice = (nuevoIndice + estado.total) % estado.total;
+
+      diapositivas.forEach(function (slide, i) {
+        var activa = i === estado.indice;
+        slide.classList.toggle('awen-slider-hero__diapositiva--activa', activa);
+        slide.setAttribute('aria-hidden', activa ? 'false' : 'true');
+      });
+
+      puntos.forEach(function (punto, i) {
+        var activo = i === estado.indice;
+        punto.classList.toggle('awen-slider-hero__punto--activo', activo);
+        punto.setAttribute('aria-selected', activo ? 'true' : 'false');
+      });
+    }
+
+    function siguiente() { irA(estado.indice + 1); }
+    function anterior() { irA(estado.indice - 1); }
+
+    function arrancarAutoplay() {
+      detenerAutoplay();
+      if (!estado.autoplay || estado.total < 2 || estado.pausado || reducirMovimiento()) return;
+      estado.timer = window.setInterval(siguiente, estado.intervalo);
+    }
+
+    function detenerAutoplay() {
+      if (estado.timer) {
+        window.clearInterval(estado.timer);
+        estado.timer = null;
+      }
+    }
+
+    function pausar() { estado.pausado = true; detenerAutoplay(); }
+    function reanudar() { estado.pausado = false; arrancarAutoplay(); }
+
+    flechas.forEach(function (flecha) {
+      flecha.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (flecha.getAttribute('data-direccion') === 'anterior') anterior();
+        else siguiente();
+        arrancarAutoplay();
+      });
+    });
+
+    puntos.forEach(function (punto) {
+      punto.addEventListener('click', function (e) {
+        e.preventDefault();
+        var i = parseInt(punto.getAttribute('data-indice'), 10);
+        if (!isNaN(i)) {
+          irA(i);
+          arrancarAutoplay();
+        }
+      });
+    });
+
+    seccion.addEventListener('mouseenter', pausar);
+    seccion.addEventListener('mouseleave', reanudar);
+    seccion.addEventListener('focusin', pausar);
+    seccion.addEventListener('focusout', function (e) {
+      if (!seccion.contains(e.relatedTarget)) reanudar();
+    });
+
+    seccion.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { anterior(); arrancarAutoplay(); }
+      else if (e.key === 'ArrowRight') { siguiente(); arrancarAutoplay(); }
+    });
+
+    var contenedor = seccion.querySelector('.awen-slider-hero__diapositivas');
+    if (contenedor) {
+      contenedor.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        estado.tocando = true;
+        estado.inicioX = e.touches[0].clientX;
+        estado.inicioY = e.touches[0].clientY;
+        estado.deltaX = 0;
+        pausar();
+      }, { passive: true });
+
+      contenedor.addEventListener('touchmove', function (e) {
+        if (!estado.tocando || !e.touches || e.touches.length !== 1) return;
+        estado.deltaX = e.touches[0].clientX - estado.inicioX;
+      }, { passive: true });
+
+      contenedor.addEventListener('touchend', function () {
+        if (!estado.tocando) return;
+        estado.tocando = false;
+        if (Math.abs(estado.deltaX) > 50) {
+          if (estado.deltaX < 0) siguiente();
+          else anterior();
+        }
+        reanudar();
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) detenerAutoplay();
+      else if (!estado.pausado) arrancarAutoplay();
+    });
+
+    seccion._awenIrA = irA;
+    seccion._awenPausar = pausar;
+    seccion._awenReanudar = reanudar;
+
+    arrancarAutoplay();
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll(SELECTOR_SECCION);
+    Array.prototype.forEach.call(secciones, initSlider);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+
+  document.addEventListener('shopify:section:unload', function (e) {
+    if (!e.target) return;
+    var secciones = e.target.querySelectorAll(SELECTOR_SECCION);
+    Array.prototype.forEach.call(secciones, function (sec) {
+      if (sec._awenPausar) sec._awenPausar();
+      sec._awenSliderInit = false;
+    });
+  });
+
+  document.addEventListener('shopify:block:select', function (e) {
+    var slide = e.target && e.target.closest && e.target.closest(SELECTOR_DIAPOSITIVA);
+    if (!slide) return;
+    var seccion = slide.closest(SELECTOR_SECCION);
+    if (!seccion) return;
+    var idx = parseInt(slide.getAttribute('data-indice'), 10);
+    if (!isNaN(idx) && seccion._awenIrA) {
+      seccion._awenIrA(idx, true);
+      if (seccion._awenPausar) seccion._awenPausar();
+    }
+  });
+
+  document.addEventListener('shopify:block:deselect', function (e) {
+    var slide = e.target && e.target.closest && e.target.closest(SELECTOR_DIAPOSITIVA);
+    if (!slide) return;
+    var seccion = slide.closest(SELECTOR_SECCION);
+    if (seccion && seccion._awenReanudar) seccion._awenReanudar();
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Slider hero",
+  "tag": "section",
+  "class": "awen-section awen-section--slider-hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Diseño"
+    },
+    {
+      "type": "color_scheme",
+      "id": "esquema_color",
+      "label": "Esquema de color",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "etiqueta_aria",
+      "label": "Etiqueta accesible del carrusel",
+      "default": "Carrusel destacado"
+    },
+    {
+      "type": "range",
+      "id": "altura_movil",
+      "label": "Altura en móvil",
+      "unit": "px",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "altura_desktop",
+      "label": "Altura en desktop",
+      "unit": "px",
+      "min": 400,
+      "max": 1000,
+      "step": 20,
+      "default": 720
+    },
+    {
+      "type": "checkbox",
+      "id": "altura_completa_desktop",
+      "label": "Pantalla completa en desktop (100vh)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "ancho_max_contenido",
+      "label": "Ancho máximo del contenido",
+      "unit": "px",
+      "min": 400,
+      "max": 1500,
+      "step": 20,
+      "default": 720
+    },
+    {
+      "type": "header",
+      "content": "Padding del contenido"
+    },
+    {
+      "type": "range",
+      "id": "pad_h_movil",
+      "label": "Padding horizontal · móvil",
+      "unit": "px",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "pad_v_movil",
+      "label": "Padding vertical · móvil",
+      "unit": "px",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "pad_h_desktop",
+      "label": "Padding horizontal · desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_v_desktop",
+      "label": "Padding vertical · desktop",
+      "unit": "px",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "select",
+      "id": "alineacion_horizontal",
+      "label": "Alineación horizontal del contenido",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "izquierda"
+    },
+    {
+      "type": "select",
+      "id": "alineacion_vertical",
+      "label": "Alineación vertical del contenido",
+      "options": [
+        { "value": "arriba", "label": "Arriba" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "abajo", "label": "Abajo" }
+      ],
+      "default": "centro"
+    },
+    {
+      "type": "header",
+      "content": "Capa de superposición"
+    },
+    {
+      "type": "color",
+      "id": "velo_color",
+      "label": "Color del velo",
+      "default": "#3a2516"
+    },
+    {
+      "type": "range",
+      "id": "velo_opacidad",
+      "label": "Opacidad del velo",
+      "unit": "%",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Controles"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_flechas",
+      "label": "Mostrar flechas",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_puntos",
+      "label": "Mostrar indicadores",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Reproducción automática"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Activar autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "intervalo_autoplay",
+      "label": "Intervalo entre diapositivas",
+      "unit": "s",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "duracion_transicion",
+      "label": "Duración de la transición",
+      "unit": "ms",
+      "min": 400,
+      "max": 1500,
+      "step": 100,
+      "default": 800
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding superior",
+      "unit": "px",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding inferior",
+      "unit": "px",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Visibilidad"
+    },
+    {
+      "type": "checkbox",
+      "id": "visible_movil",
+      "label": "Visible en móvil",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "visible_desktop",
+      "label": "Visible en desktop",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "diapositiva",
+      "name": "Diapositiva",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Imagen de fondo (desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_movil",
+          "label": "Imagen de fondo (móvil) — opcional",
+          "info": "Si se deja vacía, se usa la imagen de desktop."
+        },
+        {
+          "type": "header",
+          "content": "Contenido"
+        },
+        {
+          "type": "text",
+          "id": "antetitulo",
+          "label": "Antetítulo",
+          "default": "RITUAL · CALMA"
+        },
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título",
+          "default": "Diseñado para bajar el cortisol."
+        },
+        {
+          "type": "richtext",
+          "id": "subtitulo",
+          "label": "Subtítulo",
+          "default": "<p>Rituales modernos para el sistema nervioso, la mente y el cuerpo.</p>"
+        },
+        {
+          "type": "select",
+          "id": "color_texto",
+          "label": "Color del texto",
+          "options": [
+            { "value": "claro", "label": "Claro · sobre foto oscura" },
+            { "value": "oscuro", "label": "Oscuro · sobre foto clara" }
+          ],
+          "default": "claro"
+        },
+        {
+          "type": "select",
+          "id": "alineacion_h",
+          "label": "Alineación horizontal (override)",
+          "options": [
+            { "value": "heredar", "label": "Heredar de la sección" },
+            { "value": "izquierda", "label": "Izquierda" },
+            { "value": "centro", "label": "Centro" },
+            { "value": "derecha", "label": "Derecha" }
+          ],
+          "default": "heredar"
+        },
+        {
+          "type": "header",
+          "content": "Velo (override)"
+        },
+        {
+          "type": "checkbox",
+          "id": "velo_override",
+          "label": "Sobrescribir opacidad de la sección",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "velo_opacidad_block",
+          "label": "Opacidad del velo en esta diapositiva",
+          "unit": "%",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "default": 30
+        },
+        {
+          "type": "header",
+          "content": "Botón 1"
+        },
+        {
+          "type": "text",
+          "id": "boton_texto_1",
+          "label": "Texto",
+          "default": "Comenzar mi ritual"
+        },
+        {
+          "type": "url",
+          "id": "boton_url_1",
+          "label": "Enlace"
+        },
+        {
+          "type": "select",
+          "id": "boton_estilo_1",
+          "label": "Estilo",
+          "options": [
+            { "value": "principal", "label": "Principal · cocoa" },
+            { "value": "crema", "label": "Crema" },
+            { "value": "contorno", "label": "Contorno · sutil" }
+          ],
+          "default": "principal"
+        },
+        {
+          "type": "header",
+          "content": "Botón 2"
+        },
+        {
+          "type": "text",
+          "id": "boton_texto_2",
+          "label": "Texto"
+        },
+        {
+          "type": "url",
+          "id": "boton_url_2",
+          "label": "Enlace"
+        },
+        {
+          "type": "select",
+          "id": "boton_estilo_2",
+          "label": "Estilo",
+          "options": [
+            { "value": "principal", "label": "Principal · cocoa" },
+            { "value": "crema", "label": "Crema" },
+            { "value": "contorno", "label": "Contorno · sutil" }
+          ],
+          "default": "contorno"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Slider hero",
+      "blocks": [
+        {
+          "type": "diapositiva",
+          "settings": {
+            "antetitulo": "WELLNESS FUNCIONAL · MÉXICO",
+            "titulo": "Diseñado para bajar el cortisol.",
+            "subtitulo": "<p>Rituales modernos para el sistema nervioso, la mente y el cuerpo.</p>",
+            "color_texto": "claro",
+            "boton_texto_1": "Comenzar mi ritual",
+            "boton_estilo_1": "principal",
+            "boton_texto_2": "Conoce la marca",
+            "boton_estilo_2": "contorno"
+          }
+        },
+        {
+          "type": "diapositiva",
+          "settings": {
+            "antetitulo": "RITUAL · DESCANSO",
+            "titulo": "Tu sistema nervioso, en calma.",
+            "subtitulo": "<p>Magnesio bisglicinato y melatonina natural — para regresar al cuerpo.</p>",
+            "color_texto": "claro",
+            "boton_texto_1": "Suma a tu ritual",
+            "boton_estilo_1": "crema"
+          }
+        },
+        {
+          "type": "diapositiva",
+          "settings": {
+            "antetitulo": "RITUAL · ENFOQUE",
+            "titulo": "Foco sereno, día a día.",
+            "subtitulo": "<p>L-teanina y adaptógenos para una claridad mental sostenida.</p>",
+            "color_texto": "claro",
+            "boton_texto_1": "Conoce más",
+            "boton_estilo_1": "contorno"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

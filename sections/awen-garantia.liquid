@@ -1,0 +1,450 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-garantia awen-garantia--{{ section.id }}">
+  <div class="awen-garantia__contenedor">
+    <div class="awen-garantia__card">
+
+      {% if s.imagen %}
+        <div class="awen-garantia__card-img">
+          {{
+            s.imagen
+            | image_url: width: 1600
+            | image_tag:
+              class: 'awen-garantia__img',
+              widths: '400, 600, 800, 1000, 1200, 1600',
+              sizes: '(min-width: 750px) 40vw, 100vw'
+          }}
+        </div>
+      {% endif %}
+
+      <div class="awen-garantia__card-body">
+        {% if s.eyebrow != blank %}
+          <span class="awen-garantia__eyebrow">{{ s.eyebrow }}</span>
+        {% endif %}
+        {% if s.titulo != blank %}
+          <h2 class="awen-garantia__titulo">{{ s.titulo }}</h2>
+        {% endif %}
+        {% if s.subtitulo != blank %}
+          <p class="awen-garantia__subtitulo">
+            <span class="awen-garantia__diamante">◆</span>
+            {{ s.subtitulo }}
+          </p>
+        {% endif %}
+        {% if s.descripcion != blank %}
+          <div class="awen-garantia__texto">{{ s.descripcion }}</div>
+        {% endif %}
+
+        {% if section.blocks.size > 0 %}
+          <div class="awen-garantia__features">
+            {% for block in section.blocks %}
+              <div class="awen-garantia__feature" {{ block.shopify_attributes }}>
+                {% if block.settings.lucide_icono != blank %}
+                  <div class="awen-garantia__feature-icono">
+                    <img
+                      src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+                      alt=""
+                      loading="lazy"
+                      class="awen-garantia__feature-icono-img"
+                      width="20"
+                      height="20"
+                    >
+                  </div>
+                {% endif %}
+                <div class="awen-garantia__feature-textos">
+                  {% if block.settings.titulo_feature != blank %}
+                    <strong class="awen-garantia__feature-titulo">{{ block.settings.titulo_feature }}</strong>
+                  {% endif %}
+                  {% if block.settings.descripcion_feature != blank %}
+                    <p class="awen-garantia__feature-desc">{{ block.settings.descripcion_feature }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .awen-garantia--{{ section.id }} {
+    --_gar-bg: {{ s.color_fondo }};
+    --_gar-card-bg: {{ s.color_card }};
+    --_gar-titulo: {{ s.color_titulo }};
+    --_gar-texto: {{ s.color_texto }};
+    --_gar-icono: {{ s.color_icono }};
+    --_gar-pt: {{ s.padding_top }}px;
+    --_gar-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-garantia {
+  width: 100% !important;
+  background: var(--_gar-bg, #fcf3ed) !important;
+  padding-top: var(--_gar-pt, 64px) !important;
+  padding-bottom: var(--_gar-pb, 64px) !important;
+}
+
+.awen-garantia__contenedor {
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+}
+
+.awen-garantia__card {
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: var(--_gar-card-bg, #f4e8e1) !important;
+  box-shadow:
+    6px 8px 20px rgba(110, 75, 53, 0.10),
+    -5px -6px 16px rgba(255, 250, 245, 0.75) !important;
+}
+
+@media (min-width: 750px) {
+  .awen-garantia__card {
+    flex-direction: row !important;
+  }
+}
+
+.awen-garantia__card-img {
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 750px) {
+  .awen-garantia__card-img {
+    width: 40% !important;
+  }
+}
+
+.awen-garantia__img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.awen-garantia__card-body {
+  flex: 1 !important;
+  padding: 28px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+@media (min-width: 750px) {
+  .awen-garantia__card-body {
+    padding: 36px 32px !important;
+  }
+}
+
+.awen-garantia__eyebrow {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_gar-icono, #c1a285) !important;
+}
+
+.awen-garantia__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_gar-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.awen-garantia__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--_gar-titulo, #6e4b35) !important;
+  line-height: 1.4 !important;
+  margin: 8px 0 0 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+
+.awen-garantia__diamante {
+  color: var(--_gar-icono, #c1a285) !important;
+  font-size: 12px !important;
+  margin-top: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+.awen-garantia__texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_gar-texto, #936047) !important;
+  line-height: 1.6 !important;
+  margin: 4px 0 0 !important;
+}
+
+.awen-garantia__texto p {
+  margin: 0 !important;
+}
+
+.awen-garantia__texto a {
+  color: var(--_gar-titulo, #6e4b35) !important;
+  text-decoration: underline !important;
+}
+
+.awen-garantia__features {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid rgba(193, 162, 133, 0.20) !important;
+}
+
+.awen-garantia__feature {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+.awen-garantia__feature-icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: var(--_gar-card-bg, #f4e8e1) !important;
+  box-shadow:
+    inset 2px 2px 5px rgba(110, 75, 53, 0.10),
+    inset -2px -2px 5px rgba(255, 250, 245, 0.70),
+    2px 2px 4px rgba(110, 75, 53, 0.05),
+    -1px -1px 3px rgba(255, 250, 245, 0.40) !important;
+}
+
+.awen-garantia__feature-icono-svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: var(--_gar-icono, #6e4b35) !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-garantia__feature-textos {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding-top: 2px !important;
+}
+
+.awen-garantia__feature-titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--_gar-titulo, #6e4b35) !important;
+  display: block !important;
+}
+
+.awen-garantia__feature-desc {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--_gar-texto, #936047) !important;
+  line-height: 1.5 !important;
+  margin: 2px 0 0 !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initGarantia(sec) {
+    if (!sec || sec._awenGarInit) return;
+    sec._awenGarInit = true;
+    sec.querySelectorAll('.awen-garantia__feature-icono-img').forEach(function (img) {
+      fetch(img.src)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var d = document.createElement('div');
+          d.innerHTML = t.trim();
+          var svg = d.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          svg.classList.add('awen-garantia__feature-icono-svg');
+          img.parentNode.replaceChild(svg, img);
+        });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-garantia');
+    Array.prototype.forEach.call(secciones, initGarantia);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Garantía",
+  "tag": "section",
+  "class": "awen-section awen-section--garantia",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "GARANTÍA AWEN"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Garantía de 30 días"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo destacado",
+      "default": "Garantía Awen: 30 días, sin preguntas."
+    },
+    {
+      "type": "richtext",
+      "id": "descripcion",
+      "label": "Descripción",
+      "default": "<p>Si por cualquier motivo no quedas satisfecho, te reembolsamos el <strong>100% de tu dinero</strong>. Sin trámites burocráticos ni letra pequeña.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo sección",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_card",
+      "label": "Fondo card",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Íconos y acentos",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Característica",
+      "settings": [
+        {
+          "type": "text",
+          "id": "lucide_icono",
+          "label": "Ícono Lucide",
+          "default": "package-check",
+          "info": "Ej: package-check, shield-check, lock, truck"
+        },
+        {
+          "type": "text",
+          "id": "titulo_feature",
+          "label": "Título",
+          "default": "Entrega garantizada"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion_feature",
+          "label": "Descripción",
+          "default": "Hacemos todo lo posible para garantizar que su pedido llegue de forma segura, a tiempo y con el cuidado que nuestros usuarios merecen."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Garantía",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "lucide_icono": "package-check",
+            "titulo_feature": "Entrega garantizada",
+            "descripcion_feature": "Hacemos todo lo posible para garantizar que su pedido llegue de forma segura, a tiempo y con el cuidado que nuestros usuarios merecen."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "lucide_icono": "shield-check",
+            "titulo_feature": "Compra segura",
+            "descripcion_feature": "Pago cifrado y datos protegidos."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

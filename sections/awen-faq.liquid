@@ -1,0 +1,438 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-faq awen-faq--{{ section.id }}">
+  <div class="awen-faq__contenedor">
+
+    {% if s.tag != blank %}
+      <span class="awen-faq__tag">{{ s.tag }}</span>
+    {% endif %}
+
+    {% if s.titulo != blank %}
+      <h2 class="awen-faq__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+
+    {% if s.subtitulo != blank %}
+      <p class="awen-faq__subtitulo">{{ s.subtitulo }}</p>
+    {% endif %}
+
+    <div class="awen-faq__lista">
+      {% for block in section.blocks %}
+        <details class="awen-faq__item" {{ block.shopify_attributes }}>
+          <summary class="awen-faq__pregunta">
+            <span class="awen-faq__pregunta-texto">{{ block.settings.pregunta }}</span>
+            <span class="awen-faq__icono" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="awen-faq__respuesta-wrap">
+            <div class="awen-faq__respuesta">
+              <p class="awen-faq__respuesta-texto">{{ block.settings.respuesta }}</p>
+            </div>
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-faq--{{ section.id }} {
+    --_faq-bg: {{ s.color_fondo }};
+    --_faq-tag: {{ s.color_tag }};
+    --_faq-titulo: {{ s.color_titulo }};
+    --_faq-subtitulo: {{ s.color_subtitulo }};
+    --_faq-pregunta: {{ s.color_pregunta }};
+    --_faq-pregunta-hover: {{ s.color_pregunta_hover }};
+    --_faq-respuesta: {{ s.color_respuesta }};
+    --_faq-linea: {{ s.color_linea }};
+    --_faq-pt: {{ s.padding_top }}px;
+    --_faq-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-faq {
+  width: 100% !important;
+  background: var(--_faq-bg, #fcf3ed) !important;
+  padding-top: var(--_faq-pt, 64px) !important;
+  padding-bottom: var(--_faq-pb, 64px) !important;
+}
+
+.awen-faq__contenedor {
+  max-width: 680px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-faq__tag {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_faq-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_faq-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_faq-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-faq__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(22px, 3.2vw, 30px) !important;
+  font-weight: 700 !important;
+  color: var(--_faq-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+}
+
+.awen-faq__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_faq-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 36px !important;
+}
+
+.awen-faq__lista {
+  width: 100% !important;
+  text-align: left !important;
+}
+
+.awen-faq__item {
+  border-bottom: 1px solid var(--_faq-linea, rgba(193, 162, 133, 0.25)) !important;
+}
+
+.awen-faq__item:first-child {
+  border-top: 1px solid var(--_faq-linea, rgba(193, 162, 133, 0.25)) !important;
+}
+
+.awen-faq__pregunta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 18px 0 !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  transition: color 200ms ease !important;
+}
+
+.awen-faq__pregunta::-webkit-details-marker {
+  display: none !important;
+}
+
+.awen-faq__pregunta::marker {
+  display: none !important;
+  content: "" !important;
+}
+
+.awen-faq__pregunta-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: var(--_faq-pregunta, #6e4b35) !important;
+  line-height: 1.4 !important;
+  flex: 1 !important;
+  transition: color 200ms ease !important;
+}
+
+.awen-faq__pregunta:hover .awen-faq__pregunta-texto {
+  color: var(--_faq-pregunta-hover, #936047) !important;
+}
+
+.awen-faq__icono {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: var(--_faq-bg, #fcf3ed) !important;
+  color: var(--_faq-pregunta, #6e4b35) !important;
+  box-shadow:
+    inset 2px 2px 4px rgba(110, 75, 53, 0.10),
+    inset -2px -2px 4px rgba(255, 250, 245, 0.75),
+    2px 2px 4px rgba(110, 75, 53, 0.05),
+    -1px -1px 3px rgba(255, 250, 245, 0.45) !important;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-faq__icono svg {
+  width: 14px !important;
+  height: 14px !important;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-faq__item[open] .awen-faq__icono svg {
+  transform: rotate(45deg) !important;
+}
+
+.awen-faq__pregunta:hover .awen-faq__icono {
+  color: var(--_faq-pregunta-hover, #936047) !important;
+}
+
+.awen-faq__item {
+  interpolate-size: allow-keywords !important;
+}
+
+.awen-faq__respuesta-wrap {
+  display: grid !important;
+  grid-template-rows: 0fr !important;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-faq__item[open] .awen-faq__respuesta-wrap {
+  grid-template-rows: 1fr !important;
+}
+
+.awen-faq__respuesta-wrap > .awen-faq__respuesta {
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+.awen-faq__respuesta {
+  padding: 0 0 20px !important;
+}
+
+.awen-faq__respuesta-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_faq-respuesta, #7a6555) !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initFaq(sec) {
+    if (!sec || sec._awenFaqInit) return;
+    sec._awenFaqInit = true;
+    sec.querySelectorAll('.awen-faq__item').forEach(function (det) {
+      var summary = det.querySelector('.awen-faq__pregunta');
+      if (!summary) return;
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (det.open) {
+          det.removeAttribute('open');
+        } else {
+          det.setAttribute('open', '');
+        }
+      });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-faq');
+    Array.prototype.forEach.call(secciones, initFaq);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · FAQ",
+  "tag": "section",
+  "class": "awen-section awen-section--faq",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "DESPEJA DUDAS"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Todo lo que necesitas saber sobre la ashwagandha"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_pregunta",
+      "label": "Pregunta",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_pregunta_hover",
+      "label": "Pregunta hover",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_respuesta",
+      "label": "Respuesta",
+      "default": "#7a6555"
+    },
+    {
+      "type": "color",
+      "id": "color_linea",
+      "label": "Línea separadora",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pregunta",
+          "label": "Pregunta",
+          "default": "¿Qué es la ashwagandha?"
+        },
+        {
+          "type": "textarea",
+          "id": "respuesta",
+          "label": "Respuesta",
+          "default": "Es una planta adaptógena utilizada en la medicina ayurvédica para ayudar al cuerpo a manejar el estrés, mejorar la energía y equilibrar el sistema nervioso."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · FAQ",
+      "blocks": [
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Qué es la ashwagandha?",
+            "respuesta": "Es una planta adaptógena utilizada en la medicina ayurvédica para ayudar al cuerpo a manejar el estrés, mejorar la energía y equilibrar el sistema nervioso."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cómo se toma la ashwagandha en gotas?",
+            "respuesta": "Agita bien el frasco antes de usar. Toma entre 20 y 30 gotas diarias (empieza con 6 gotas e incrementa gradualmente). Puedes colocarlas directamente bajo la lengua o mezclarlas con agua, jugo, té o café."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cuánto tiempo tarda en hacer efecto?",
+            "respuesta": "Los efectos pueden sentirse desde la primera semana, pero lo ideal es un uso continuo de 4 a 8 semanas para obtener beneficios sostenidos."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Tiene efectos secundarios?",
+            "respuesta": "Es generalmente bien tolerada. En dosis altas o en personas sensibles puede generar somnolencia o malestar digestivo. Recomendamos empezar con dosis bajas e ir aumentando gradualmente."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Puedo tomarla todos los días?",
+            "respuesta": "Sí, el consumo diario es adecuado durante períodos prolongados. Se recomienda tomar descansos de 1-2 semanas después de 2-3 meses de uso continuo."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cuánto dura un frasco de 30 ml?",
+            "respuesta": "Depende de la dosis diaria: con 20 gotas al día dura aproximadamente 30 días; con 40 gotas al día dura aproximadamente 15 días."
+          }
+        },
+        {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Es natural?",
+            "respuesta": "Sí. La ashwagandha es una planta 100% natural y sus extractos en gotas se obtienen de raíces cuidadosamente procesadas."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

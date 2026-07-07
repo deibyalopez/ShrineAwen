@@ -1,0 +1,326 @@
+/*
+  awen-design-tokens.css
+  Sistema de diseño AWEN — Soft Neomorphism / Wellness Funcional Premium
+  Referenciado desde CLAUDE.md — leer antes de construir cualquier sección
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+
+  /* ============================================================
+     COLORES — PALETA MARCA
+  ============================================================ */
+  --awen-primary-dark:  #6e4b35;
+  --awen-secondary:     #936047;
+  --awen-warm-neutral:  #c1a285;
+  --awen-soft-bg:       #e8d6ca;
+  --awen-light-bg:      #f4e8e1;
+  --awen-main-bg:       #fcf3ed;
+
+  /* ============================================================
+     COLORES — SEMÁNTICOS
+  ============================================================ */
+  --bg:          var(--awen-main-bg);
+  --bg-raised:   var(--awen-light-bg);
+  --bg-sunken:   var(--awen-soft-bg);
+  --surface:     var(--awen-light-bg);
+
+  --fg-1:        var(--awen-primary-dark);
+  --fg-2:        var(--awen-primary-dark);
+  --fg-3:        var(--awen-warm-neutral);
+  --fg-4:        var(--awen-warm-neutral);
+
+  --line:        rgba(110, 75, 53, 0.10);
+  --line-strong: rgba(110, 75, 53, 0.18);
+
+  --accent:      var(--awen-primary-dark);
+  --accent-soft: rgba(110, 75, 53, 0.08);
+
+  --success:     #7a8c5c;
+  --warning:     #c08a4a;
+  --danger:      #a85a4a;
+
+  /* ============================================================
+     TIPOGRAFÍA — FAMILIAS
+  ============================================================ */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ============================================================
+     TIPOGRAFÍA — ESCALA
+  ============================================================ */
+  --fs-display: clamp(48px, 7vw, 88px);
+  --fs-h1:      clamp(36px, 4.5vw, 56px);
+  --fs-h2:      clamp(28px, 3.2vw, 40px);
+  --fs-h3:      clamp(22px, 2.2vw, 28px);
+  --fs-h4:      18px;
+  --fs-lead:    19px;
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-micro:   12px;
+  --fs-eyebrow: 11px;
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.25;
+  --lh-body:  1.65;
+  --lh-loose: 1.85;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.12em;
+  --tracking-wider:   0.22em;
+
+  /* ============================================================
+     RADIOS
+  ============================================================ */
+  --r-sm:   10px;
+  --r-md:   10px;
+  --r-lg:   10px;
+  --r-xl:   10px;
+  --r-2xl:  10px;
+  --r-pill: 999px;
+
+  /* ============================================================
+     ESPACIADO
+  ============================================================ */
+  --s-1:   4px;
+  --s-2:   8px;
+  --s-3:   12px;
+  --s-4:   16px;
+  --s-5:   24px;
+  --s-6:   32px;
+  --s-7:   48px;
+  --s-8:   64px;
+  --s-9:   96px;
+  --s-10: 128px;
+
+  /* ============================================================
+     SOMBRAS — SOFT NEOMORPHISM
+     Receta dual: cocoa drop bottom-right + cream lift top-left
+  ============================================================ */
+  --neo-cocoa-1: rgba(110, 75, 53, 0.06);
+  --neo-cocoa-2: rgba(110, 75, 53, 0.10);
+  --neo-cocoa-3: rgba(110, 75, 53, 0.14);
+  --neo-cocoa-4: rgba(110, 75, 53, 0.18);
+  --neo-cream-1: rgba(255, 250, 245, 0.70);
+  --neo-cream-2: rgba(255, 250, 245, 0.85);
+  --neo-cream-3: rgba(255, 250, 245, 0.95);
+
+  --shadow-xs: 3px 4px 8px var(--neo-cocoa-1), -2px -3px 8px var(--neo-cream-1);
+  --shadow-sm: 4px 5px 12px var(--neo-cocoa-2), -3px -4px 10px var(--neo-cream-2);
+  --shadow-md: 8px 10px 24px var(--neo-cocoa-2), -6px -8px 20px var(--neo-cream-2);
+  --shadow-lg: 14px 16px 36px var(--neo-cocoa-3), -8px -10px 28px var(--neo-cream-3);
+  --shadow-xl: 18px 22px 56px var(--neo-cocoa-4), -12px -14px 36px var(--neo-cream-3);
+
+  --shadow-inset-sm: inset 3px 3px 8px var(--neo-cocoa-2), inset -3px -3px 8px var(--neo-cream-2);
+  --shadow-inset-md: inset 4px 4px 10px var(--neo-cocoa-3), inset -4px -4px 10px var(--neo-cream-3);
+  --shadow-pressed:  inset 3px 4px 10px var(--neo-cocoa-3), inset -2px -2px 6px var(--neo-cream-1);
+
+  --shadow-cta:
+    0 10px 22px rgba(60, 38, 22, 0.28),
+    0 4px 10px rgba(60, 38, 22, 0.16),
+    inset 0 1px 0 rgba(255, 250, 245, 0.22);
+
+  --shadow-cta-pressed:
+    inset 0 3px 8px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(255, 250, 245, 0.10);
+
+  /* ============================================================
+     GLASSMORPHISM — usado en header y superficies flotantes
+  ============================================================ */
+  --glass-bg:          rgba(252, 243, 237, 0.72);
+  --glass-blur:        blur(16px) saturate(1.4);
+  --glass-border:      1px solid rgba(193, 162, 133, 0.18);
+  --glass-shadow:
+    0 1px 0 rgba(255, 250, 245, 0.6),
+    0 4px 24px rgba(110, 75, 53, 0.08),
+    0 1px 6px rgba(110, 75, 53, 0.06);
+
+  /* Versión más opaca para submenús y overlays */
+  --glass-bg-strong:   rgba(252, 243, 237, 0.92);
+
+  /* ============================================================
+     MOTION
+  ============================================================ */
+  --ease-calm:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-breathe: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast:    260ms;
+  --t-base:    420ms;
+  --t-slow:    680ms;
+  --t-breathe: 4s;
+
+}
+
+/* ============================================================
+   ANIMACIONES GLOBALES
+============================================================ */
+@keyframes awen-breathe {
+  0%, 100% { transform: scale(1);     opacity: 0.96; }
+  50%       { transform: scale(1.015); opacity: 1; }
+}
+
+@keyframes awen-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes awen-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================================
+   CLASES UTILITARIAS — disponibles en todas las secciones
+============================================================ */
+
+.awen-breathe {
+  animation: awen-breathe var(--t-breathe) var(--ease-breathe) infinite;
+}
+
+.awen-fade-up {
+  animation: awen-fade-up var(--t-slow) var(--ease-calm) both;
+}
+
+/* Superficies neomórficas */
+.awen-surface         { background: var(--bg-raised);  border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.awen-surface-raised  { background: var(--bg-raised);  border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+.awen-surface-elevated{ background: var(--bg-raised);  border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
+.awen-surface-sunken  { background: var(--bg-sunken);  border-radius: var(--r-md); box-shadow: var(--shadow-inset-sm); }
+
+/* Superficie glassmorphism */
+.awen-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-lg);
+}
+
+/* Botones base */
+.awen-boton-principal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 14px 28px;
+  background: var(--awen-primary-dark);
+  color: var(--awen-main-bg);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--r-pill);
+  border: none;
+  box-shadow: var(--shadow-cta);
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-fast) var(--ease-calm),
+    transform var(--t-fast) var(--ease-calm);
+}
+
+.awen-boton-principal:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.awen-boton-principal:active {
+  box-shadow: var(--shadow-cta-pressed);
+  transform: translateY(0);
+}
+
+.awen-boton-crema {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 14px 28px;
+  background: var(--awen-main-bg);
+  color: var(--awen-primary-dark);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--r-pill);
+  border: none;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-fast) var(--ease-calm),
+    transform var(--t-fast) var(--ease-calm);
+}
+
+.awen-boton-crema:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.awen-boton-contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 13px 27px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease-calm),
+    transform var(--t-fast) var(--ease-calm);
+}
+
+.awen-boton-contorno:hover {
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateY(-1px);
+}
+
+/* Eyebrow / antetítulo */
+.awen-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* Iconos neomórficos (búsqueda, carrito, etc.) */
+.awen-icono-neo {
+  background-color: rgba(252, 243, 237, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(193, 162, 133, 0.22);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--awen-primary-dark);
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-fast) var(--ease-calm),
+    transform var(--t-fast) var(--ease-calm);
+}
+
+.awen-icono-neo:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.awen-icono-neo:active {
+  box-shadow: var(--shadow-pressed);
+  transform: translateY(0);
+}

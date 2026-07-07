@@ -1,0 +1,547 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-proceso awen-proceso--{{ section.id }}{% if s.posicion_imagen == 'derecha' %} awen-proceso--img-derecha{% endif %}{% if s.posicion_imagen_mobile == 'primero' %} awen-proceso--img-primero-mobile{% endif %}">
+  <div class="awen-proceso__contenedor">
+
+    <div class="awen-proceso__col-imagen">
+      {% if s.imagen %}
+        {{
+          s.imagen
+          | image_url: width: 1200
+          | image_tag:
+            class: 'awen-proceso__imagen',
+            widths: '400, 600, 800, 1000, 1200',
+            sizes: '(min-width: 750px) 40vw, 100vw'
+        }}
+      {% else %}
+        <div class="awen-proceso__placeholder">
+          {{ 'detailed-apparel-1' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="awen-proceso__col-contenido">
+      {% if s.tag != blank %}
+        <span class="awen-proceso__tag">{{ s.tag }}</span>
+      {% endif %}
+
+      {% if s.titulo != blank %}
+        <h2 class="awen-proceso__titulo">{{ s.titulo }}</h2>
+      {% endif %}
+
+      {% if s.subtitulo != blank %}
+        <p class="awen-proceso__subtitulo">{{ s.subtitulo }}</p>
+      {% endif %}
+
+      <div class="awen-proceso__timeline">
+        {% for block in section.blocks %}
+          <div class="awen-proceso__paso" {{ block.shopify_attributes }}>
+            <div class="awen-proceso__paso-linea">
+              <div class="awen-proceso__paso-punto"></div>
+              {% unless forloop.last %}
+                <div class="awen-proceso__paso-barra"></div>
+              {% endunless %}
+            </div>
+            <div class="awen-proceso__tarjeta">
+              {% if block.settings.etiqueta != blank %}
+                <span class="awen-proceso__tarjeta-etiqueta">{{ block.settings.etiqueta }}</span>
+              {% endif %}
+              {% if block.settings.titulo_paso != blank %}
+                <h3 class="awen-proceso__tarjeta-titulo">{{ block.settings.titulo_paso }}</h3>
+              {% endif %}
+              {% if block.settings.descripcion != blank %}
+                <p class="awen-proceso__tarjeta-texto">{{ block.settings.descripcion }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-proceso--{{ section.id }} {
+    --_pro-bg: {{ s.color_fondo }};
+    --_pro-tag: {{ s.color_tag }};
+    --_pro-titulo: {{ s.color_titulo }};
+    --_pro-subtitulo: {{ s.color_subtitulo }};
+    --_pro-tarjeta-bg: {{ s.color_tarjeta_fondo }};
+    --_pro-tarjeta-borde: {{ s.color_tarjeta_borde }};
+    --_pro-etiqueta: {{ s.color_etiqueta }};
+    --_pro-etiqueta-borde: {{ s.color_etiqueta_borde }};
+    --_pro-paso-titulo: {{ s.color_paso_titulo }};
+    --_pro-paso-texto: {{ s.color_paso_texto }};
+    --_pro-punto: {{ s.color_punto }};
+    --_pro-linea: {{ s.color_linea }};
+    --_pro-radio-img: {{ s.radio_imagen }}px;
+    --_pro-pt: {{ s.padding_top }}px;
+    --_pro-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-proceso {
+  width: 100% !important;
+  background: var(--_pro-bg, #fcf3ed) !important;
+  padding-top: var(--_pro-pt, 64px) !important;
+  padding-bottom: var(--_pro-pb, 64px) !important;
+}
+
+.awen-proceso__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 40px !important;
+}
+
+@media (min-width: 750px) {
+  .awen-proceso__contenedor {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 48px !important;
+  }
+}
+
+@media (min-width: 990px) {
+  .awen-proceso__contenedor {
+    gap: 64px !important;
+  }
+}
+
+@media (min-width: 750px) {
+  .awen-proceso--img-derecha .awen-proceso__contenedor {
+    flex-direction: row-reverse !important;
+  }
+}
+
+@media (max-width: 749px) {
+  .awen-proceso--img-primero-mobile .awen-proceso__col-imagen {
+    order: -1 !important;
+  }
+}
+
+.awen-proceso__col-imagen {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 750px) {
+  .awen-proceso__col-imagen {
+    width: 40% !important;
+    max-width: 420px !important;
+    position: sticky !important;
+    top: 100px !important;
+    align-self: flex-start !important;
+  }
+}
+
+.awen-proceso__imagen {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  object-fit: cover !important;
+  border-radius: var(--_pro-radio-img, 16px) !important;
+  box-shadow:
+    6px 8px 20px rgba(110, 75, 53, 0.10),
+    -4px -6px 14px rgba(255, 250, 245, 0.70) !important;
+}
+
+.awen-proceso__placeholder {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  border-radius: var(--_pro-radio-img, 16px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.awen-proceso__col-contenido {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.awen-proceso__tag {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_pro-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_pro-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_pro-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-proceso__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(26px, 3.8vw, 38px) !important;
+  font-weight: 700 !important;
+  color: var(--_pro-titulo, #6e4b35) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 14px !important;
+}
+
+.awen-proceso__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_pro-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 32px !important;
+}
+
+.awen-proceso__timeline {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.awen-proceso__paso {
+  display: flex !important;
+  gap: 20px !important;
+}
+
+.awen-proceso__paso-linea {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  width: 14px !important;
+  padding-top: 20px !important;
+}
+
+.awen-proceso__paso-punto {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: var(--_pro-bg, #fcf3ed) !important;
+  flex-shrink: 0 !important;
+  box-shadow:
+    inset 3px 3px 6px rgba(110, 75, 53, 0.15),
+    inset -3px -3px 6px rgba(255, 250, 245, 0.85),
+    3px 3px 6px rgba(110, 75, 53, 0.08),
+    -2px -2px 5px rgba(255, 250, 245, 0.60) !important;
+  border: 2px solid var(--_pro-punto, rgba(110, 75, 53, 0.20)) !important;
+}
+
+.awen-proceso__paso-barra {
+  flex: 1 !important;
+  width: 2px !important;
+  min-height: 20px !important;
+  background: var(--_pro-linea, rgba(193, 162, 133, 0.35)) !important;
+  border-radius: 1px !important;
+  box-shadow:
+    1px 0 2px rgba(110, 75, 53, 0.05),
+    -1px 0 2px rgba(255, 250, 245, 0.40) !important;
+}
+
+.awen-proceso__tarjeta {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 24px 26px !important;
+  border-radius: 16px !important;
+  background: var(--_pro-tarjeta-bg, #f4e8e1) !important;
+  border: 1px solid var(--_pro-tarjeta-borde, rgba(193, 162, 133, 0.18)) !important;
+  box-shadow:
+    5px 6px 14px rgba(110, 75, 53, 0.10),
+    -4px -5px 12px rgba(255, 250, 245, 0.75) !important;
+  margin-bottom: 16px !important;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-proceso__tarjeta:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    7px 8px 20px rgba(110, 75, 53, 0.13),
+    -5px -6px 16px rgba(255, 250, 245, 0.80) !important;
+}
+
+.awen-proceso__paso:last-child .awen-proceso__tarjeta {
+  margin-bottom: 0 !important;
+}
+
+.awen-proceso__tarjeta-etiqueta {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--_pro-etiqueta, #6e4b35) !important;
+  border: 1.5px solid var(--_pro-etiqueta-borde, rgba(110, 75, 53, 0.25)) !important;
+  border-radius: 999px !important;
+  padding: 5px 14px !important;
+  margin-bottom: 12px !important;
+  background: var(--_pro-tarjeta-bg, #f4e8e1) !important;
+  box-shadow:
+    inset 1px 1px 3px rgba(110, 75, 53, 0.08),
+    inset -1px -1px 3px rgba(255, 250, 245, 0.60) !important;
+}
+
+.awen-proceso__tarjeta-titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: clamp(18px, 2.2vw, 22px) !important;
+  font-weight: 700 !important;
+  color: var(--_pro-paso-titulo, #6e4b35) !important;
+  line-height: 1.25 !important;
+  margin: 0 0 8px !important;
+}
+
+.awen-proceso__tarjeta-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_pro-paso-texto, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Proceso",
+  "tag": "section",
+  "class": "awen-section awen-section--proceso",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "ASÍ ACTÚA EN TU CUERPO"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Tu calma no llega de golpe. Se construye."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)",
+      "default": "La ashwagandha trabaja con tu cuerpo, no lo apaga. Por eso el cambio es real y se sostiene."
+    },
+    {
+      "type": "header",
+      "content": "Imagen"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "range",
+      "id": "radio_imagen",
+      "label": "Radio de borde de la imagen",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "posicion_imagen",
+      "label": "Posición de imagen — escritorio",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "izquierda"
+    },
+    {
+      "type": "select",
+      "id": "posicion_imagen_mobile",
+      "label": "Posición de imagen — móvil",
+      "options": [
+        { "value": "primero", "label": "Primero (arriba)" },
+        { "value": "segundo", "label": "Segundo (debajo)" }
+      ],
+      "default": "segundo"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Sección"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Tarjetas"
+    },
+    {
+      "type": "color",
+      "id": "color_tarjeta_fondo",
+      "label": "Fondo de tarjeta",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_tarjeta_borde",
+      "label": "Borde de tarjeta",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "color",
+      "id": "color_etiqueta",
+      "label": "Texto de etiqueta",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_etiqueta_borde",
+      "label": "Borde de etiqueta",
+      "default": "#c1a285"
+    },
+    {
+      "type": "color",
+      "id": "color_paso_titulo",
+      "label": "Título del paso",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_paso_texto",
+      "label": "Texto del paso",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Línea"
+    },
+    {
+      "type": "color",
+      "id": "color_punto",
+      "label": "Borde del punto",
+      "default": "#c1a285"
+    },
+    {
+      "type": "color",
+      "id": "color_linea",
+      "label": "Línea conectora",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Etiqueta de tiempo",
+          "default": "Semana 1–2"
+        },
+        {
+          "type": "text",
+          "id": "titulo_paso",
+          "label": "Título",
+          "default": "Tu cuerpo empieza a soltar"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion",
+          "label": "Descripción",
+          "default": "Las primeras gotas le bajan la guardia a tu sistema nervioso."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Proceso",
+      "blocks": [
+        {
+          "type": "paso",
+          "settings": {
+            "etiqueta": "Semana 1–2",
+            "titulo_paso": "Tu cuerpo empieza a soltar",
+            "descripcion": "Las primeras gotas le bajan la guardia a tu sistema nervioso. Sientes menos tensión y las noches empiezan a ser más tranquilas."
+          }
+        },
+        {
+          "type": "paso",
+          "settings": {
+            "etiqueta": "Semana 3–6",
+            "titulo_paso": "Tu cortisol encuentra su nivel",
+            "descripcion": "Aquí está la clave: tu cuerpo regula la hormona del estrés. La ansiedad pierde fuerza, descansas mejor y notas menos hinchazón."
+          }
+        },
+        {
+          "type": "paso",
+          "settings": {
+            "etiqueta": "Semana 6+",
+            "titulo_paso": "Vuelves a sentirte tú",
+            "descripcion": "La calma deja de ser un buen día y se vuelve tu nuevo normal. Duermes, respiras y te mueves por la vida sin pelear contra tu propio cuerpo."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

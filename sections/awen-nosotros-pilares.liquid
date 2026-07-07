@@ -1,0 +1,345 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-nosotros-pilares awen-nosotros-pilares--{{ section.id }}">
+  <div class="awen-nosotros-pilares__contenedor">
+    {% if s.tag != blank %}
+      <span class="awen-nosotros-pilares__tag">{{ s.tag }}</span>
+    {% endif %}
+    {% if s.titulo != blank %}
+      <h2 class="awen-nosotros-pilares__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+
+    <div class="awen-nosotros-pilares__grid">
+      {% for block in section.blocks %}
+        <div class="awen-nosotros-pilares__card{% if forloop.first %} awen-nosotros-pilares__card--activa{% endif %}" data-pilar="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {% if block.settings.lucide_icono != blank %}
+            <div class="awen-nosotros-pilares__icono-circulo">
+              <img
+                src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+                alt=""
+                loading="lazy"
+                class="awen-nosotros-pilares__icono-img"
+                width="28"
+                height="28"
+              >
+            </div>
+          {% endif %}
+          <h3 class="awen-nosotros-pilares__card-titulo">{{ block.settings.titulo }}</h3>
+          <div class="awen-nosotros-pilares__card-texto-wrap">
+            <p class="awen-nosotros-pilares__card-texto">{{ block.settings.descripcion }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .awen-nosotros-pilares--{{ section.id }} {
+    --_pil-bg: {{ s.color_fondo }};
+    --_pil-card-bg: {{ s.color_card }};
+    --_pil-titulo: {{ s.color_titulo }};
+    --_pil-card-titulo: {{ s.color_card_titulo }};
+    --_pil-card-texto: {{ s.color_card_texto }};
+    --_pil-icono: {{ s.color_icono }};
+    --_pil-pt: {{ s.padding_top }}px;
+    --_pil-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-nosotros-pilares {
+  width: 100% !important;
+  background: var(--_pil-bg, #f4e8e1) !important;
+  padding-top: var(--_pil-pt, 80px) !important;
+  padding-bottom: var(--_pil-pb, 80px) !important;
+}
+
+.awen-nosotros-pilares__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-nosotros-pilares__tag {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_pil-titulo, #6e4b35) !important;
+  border: 1.5px solid var(--_pil-titulo, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_pil-bg, #f4e8e1) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-nosotros-pilares__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_pil-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 48px !important;
+}
+
+.awen-nosotros-pilares__grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 900px !important;
+}
+
+@media (min-width: 750px) {
+  .awen-nosotros-pilares__grid {
+    flex-direction: row !important;
+    gap: 20px !important;
+  }
+}
+
+.awen-nosotros-pilares__card {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 32px 24px !important;
+  border-radius: 20px !important;
+  background: var(--_pil-card-bg, #fcf3ed) !important;
+  box-shadow:
+    5px 6px 14px rgba(110, 75, 53, 0.08),
+    -4px -5px 12px rgba(255, 250, 245, 0.75) !important;
+  cursor: default !important;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 320ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-nosotros-pilares__card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    7px 8px 20px rgba(110, 75, 53, 0.12),
+    -5px -6px 16px rgba(255, 250, 245, 0.80) !important;
+}
+
+.awen-nosotros-pilares__icono-circulo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  background: var(--_pil-card-bg, #fcf3ed) !important;
+  box-shadow:
+    inset 3px 3px 6px rgba(110, 75, 53, 0.12),
+    inset -3px -3px 6px rgba(255, 250, 245, 0.80),
+    2px 2px 5px rgba(110, 75, 53, 0.06),
+    -2px -2px 4px rgba(255, 250, 245, 0.50) !important;
+  margin-bottom: 16px !important;
+}
+
+.awen-nosotros-pilares__icono-svg {
+  width: 26px !important;
+  height: 26px !important;
+  fill: none !important;
+  stroke: var(--_pil-icono, #6e4b35) !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-nosotros-pilares__card-titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--_pil-card-titulo, #6e4b35) !important;
+  margin: 0 0 8px !important;
+}
+
+.awen-nosotros-pilares__card-texto-wrap {
+  overflow: visible !important;
+  max-height: none !important;
+  opacity: 1 !important;
+}
+
+.awen-nosotros-pilares__card-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_pil-card-texto, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  padding-top: 4px !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initPilares(sec) {
+    if (!sec || sec._awenPilaresInit) return;
+    sec._awenPilaresInit = true;
+    sec.querySelectorAll('.awen-nosotros-pilares__icono-img').forEach(function (img) {
+      fetch(img.src)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var d = document.createElement('div');
+          d.innerHTML = t.trim();
+          var svg = d.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          svg.classList.add('awen-nosotros-pilares__icono-svg');
+          img.parentNode.replaceChild(svg, img);
+        });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-nosotros-pilares');
+    Array.prototype.forEach.call(secciones, initPilares);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Pilares",
+  "tag": "section",
+  "class": "awen-section awen-section--nosotros-pilares",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "BIENESTAR INTEGRAL"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Mente, cuerpo y espíritu en equilibrio"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_card",
+      "label": "Fondo tarjeta",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_card_titulo",
+      "label": "Título tarjeta",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_card_texto",
+      "label": "Texto tarjeta",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Ícono",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pilar",
+      "name": "Pilar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "lucide_icono",
+          "label": "Ícono Lucide",
+          "default": "brain",
+          "info": "Ej: brain, heart, sparkles, sun, leaf"
+        },
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título",
+          "default": "Mente"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion",
+          "label": "Descripción",
+          "default": "Claridad para pensar, foco para crear, calma para descansar de tus propios pensamientos."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Pilares",
+      "blocks": [
+        { "type": "pilar", "settings": { "lucide_icono": "brain", "titulo": "Mente", "descripcion": "Claridad para pensar, foco para crear, calma para descansar de tus propios pensamientos." } },
+        { "type": "pilar", "settings": { "lucide_icono": "heart", "titulo": "Cuerpo", "descripcion": "Energía que no se apaga, descanso que repara y un equilibrio que se siente desde adentro." } },
+        { "type": "pilar", "settings": { "lucide_icono": "sparkles", "titulo": "Espíritu", "descripcion": "Presencia, paz y la certeza de estar conectado con algo más grande que tú." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

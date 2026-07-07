@@ -1,0 +1,198 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-contacto-cierre awen-contacto-cierre--{{ section.id }}">
+  <div class="awen-contacto-cierre__contenedor">
+
+    <div class="awen-contacto-cierre__sellos">
+      {% for block in section.blocks %}
+        <div class="awen-contacto-cierre__sello" {{ block.shopify_attributes }}>
+          {% if block.settings.lucide_icono != blank %}
+            <div class="awen-contacto-cierre__sello-icono">
+              <img src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg" onerror="this.src='{{ 'icon-' | append: block.settings.lucide_icono | append: '.svg' | asset_url }}';" alt="" class="awen-contacto-cierre__sello-img" width="20" height="20" loading="lazy">
+            </div>
+          {% endif %}
+          <span class="awen-contacto-cierre__sello-texto">{{ block.settings.texto }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if s.cierre != blank %}
+      <p class="awen-contacto-cierre__cierre">{{ s.cierre }}</p>
+    {% endif %}
+
+    {% if s.boton_texto != blank %}
+      <a href="{{ s.boton_url }}" class="awen-contacto-cierre__boton">{{ s.boton_texto }}</a>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .awen-contacto-cierre--{{ section.id }} {
+    --_cci-bg: {{ s.color_fondo }};
+    --_cci-pt: {{ s.padding_top }}px;
+    --_cci-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-contacto-cierre {
+  width: 100% !important;
+  background: var(--_cci-bg, #fcf3ed) !important;
+  padding: var(--_cci-pt, 48px) 20px var(--_cci-pb, 48px) !important;
+}
+
+.awen-contacto-cierre__contenedor {
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 20px !important;
+}
+
+.awen-contacto-cierre__sellos {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 24px !important;
+}
+
+.awen-contacto-cierre__sello {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.awen-contacto-cierre__sello-icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #fcf3ed !important;
+  box-shadow:
+    inset 2px 2px 4px rgba(110, 75, 53, 0.08),
+    inset -2px -2px 4px rgba(255, 250, 245, 0.65),
+    1px 1px 3px rgba(110, 75, 53, 0.04),
+    -1px -1px 2px rgba(255, 250, 245, 0.40) !important;
+}
+
+.awen-contacto-cierre__sello-svg {
+  width: 14px !important; height: 14px !important;
+  fill: none !important; stroke: #6e4b35 !important;
+  stroke-width: 1.5 !important; stroke-linecap: round !important; stroke-linejoin: round !important;
+}
+
+.awen-contacto-cierre__sello-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #6e4b35 !important;
+}
+
+.awen-contacto-cierre__cierre {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #936047 !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  max-width: 480px !important;
+}
+
+.awen-contacto-cierre__boton {
+  display: inline-flex !important;
+  padding: 12px 28px !important;
+  background: #6e4b35 !important;
+  color: #fcf3ed !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  border-radius: 999px !important;
+  box-shadow:
+    0 6px 16px rgba(60, 38, 22, 0.20),
+    inset 0 1px 0 rgba(255, 250, 245, 0.15) !important;
+  transition: transform 260ms ease, box-shadow 260ms ease !important;
+}
+
+.awen-contacto-cierre__boton:hover {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 8px 20px rgba(60, 38, 22, 0.24),
+    inset 0 1px 0 rgba(255, 250, 245, 0.20) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initCierre(sec) {
+    if (!sec || sec._awenCciInit) return;
+    sec._awenCciInit = true;
+    sec.querySelectorAll('.awen-contacto-cierre__sello-img').forEach(function (img) {
+      fetch(img.src).then(function (r) { return r.text(); }).then(function (t) {
+        var d = document.createElement('div'); d.innerHTML = t.trim();
+        var svg = d.querySelector('svg'); if (!svg) return;
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.classList.add('awen-contacto-cierre__sello-svg');
+        img.parentNode.replaceChild(svg, img);
+      });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-contacto-cierre');
+    Array.prototype.forEach.call(secciones, initCierre);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Contacto cierre",
+  "tag": "section",
+  "class": "awen-section awen-section--contacto-cierre",
+  "settings": [
+    { "type": "text", "id": "cierre", "label": "Texto de cierre", "default": "Gracias por confiar en Awen. Tu equilibrio es nuestra razón de ser." },
+    { "type": "text", "id": "boton_texto", "label": "Botón", "default": "Volver a la tienda" },
+    { "type": "url", "id": "boton_url", "label": "URL del botón" },
+    { "type": "header", "content": "Colores y espaciado" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#fcf3ed" },
+    { "type": "range", "id": "padding_top", "label": "Superior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Inferior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "sello",
+      "name": "Sello",
+      "settings": [
+        { "type": "text", "id": "lucide_icono", "label": "Ícono Lucide", "default": "leaf", "info": "Ej: leaf, map-pin, smile, heart, colombia" },
+        { "type": "text", "id": "texto", "label": "Texto", "default": "100% Natural" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Awen · Contacto cierre",
+    "blocks": [
+      { "type": "sello", "settings": { "lucide_icono": "leaf", "texto": "100% Natural" } },
+      { "type": "sello", "settings": { "lucide_icono": "map-pin", "texto": "Hecho en Colombia" } },
+      { "type": "sello", "settings": { "lucide_icono": "smile", "texto": "+5 mil ventas" } },
+      { "type": "sello", "settings": { "lucide_icono": "message-circle", "texto": "+200 testimonios" } }
+    ]
+  }]
+}
+{% endschema %}

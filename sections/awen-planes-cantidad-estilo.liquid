@@ -1,0 +1,125 @@
+<div class="awen-planes-cantidad-estilo" hidden></div>
+
+{% stylesheet %}
+.quantity-breaks__title {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--awen-warm-neutral, #c1a285) !important;
+}
+
+.quantity-break {
+  position: relative !important;
+  border-radius: 16px !important;
+  border: 1.5px solid transparent !important;
+  padding: 14px !important;
+  cursor: pointer !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  box-shadow:
+    5px 5px 10px rgba(110, 75, 53, 0.14),
+    -4px -4px 9px rgba(255, 248, 243, 0.80) !important;
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+input:checked + .quantity-break {
+  border-color: var(--awen-primary-dark, #6e4b35) !important;
+  box-shadow:
+    inset 4px 4px 8px rgba(110, 75, 53, 0.14),
+    inset -3px -3px 7px rgba(255, 248, 243, 0.80) !important;
+}
+
+.quantity-break:hover {
+  border-color: rgba(110, 75, 53, 0.18) !important;
+  box-shadow:
+    7px 7px 14px rgba(110, 75, 53, 0.16),
+    -5px -5px 11px rgba(255, 248, 243, 0.82) !important;
+}
+
+.quantity-break__badge {
+  position: absolute !important;
+  top: -15px !important;
+  right: 16px !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  padding: 5px 16px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  line-height: 1.4 !important;
+  background: var(--awen-primary-dark, #6e4b35) !important;
+  color: var(--awen-main-bg, #fcf3ed) !important;
+}
+
+.quantity-break__label-text {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--awen-primary-dark, #6e4b35) !important;
+  line-height: 1.2 !important;
+}
+
+.quantity-break__benefit {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  white-space: nowrap !important;
+  background: var(--awen-soft-bg, #e8d6ca) !important;
+  color: var(--awen-primary-dark, #6e4b35) !important;
+}
+
+.quantity-break__caption {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  color: var(--awen-warm-neutral, #c1a285) !important;
+  line-height: 1.4 !important;
+}
+
+.quantity-break__price {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: 27px !important;
+  font-weight: 400 !important;
+  color: var(--awen-primary-dark, #6e4b35) !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.quantity-break__compare-price {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--awen-warm-neutral, #c1a285) !important;
+  text-decoration: line-through !important;
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+
+.quantity-break__image img {
+  border-radius: 12px !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Estilo planes",
+  "tag": "section",
+  "class": "awen-section awen-section--planes-cantidad-estilo",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Awen · Estilo planes"
+    }
+  ]
+}
+{% endschema %}

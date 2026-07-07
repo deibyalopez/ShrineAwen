@@ -1,0 +1,183 @@
+{%- assign s = section.settings -%}
+
+<link
+  rel="stylesheet"
+  href="{{ 'awen-revie-override.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+
+<section class="awen-resenas-header awen-resenas-header--{{ section.id }}">
+  <div class="awen-resenas-header__contenedor">
+
+    {% if s.tag != blank %}
+      <span class="awen-resenas-header__tag">{{ s.tag }}</span>
+    {% endif %}
+
+    {% if s.titulo != blank %}
+      <h2 class="awen-resenas-header__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+
+    {% if s.subtitulo != blank %}
+      <p class="awen-resenas-header__subtitulo">{{ s.subtitulo }}</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .awen-resenas-header--{{ section.id }} {
+    --_resh-bg: {{ s.color_fondo }};
+    --_resh-tag: {{ s.color_tag }};
+    --_resh-titulo: {{ s.color_titulo }};
+    --_resh-subtitulo: {{ s.color_subtitulo }};
+    --_resh-pt: {{ s.padding_top }}px;
+    --_resh-pb: {{ s.padding_bottom }}px;
+  }
+
+  .awen-resenas-header--{{ section.id }} + .shopify-section .sectionRevieWidget4 {
+    background: {{ s.color_fondo }} !important;
+    padding: 0 0 {{ s.padding_bottom }}px !important;
+    margin: 0 !important;
+  }
+</style>
+
+{% stylesheet %}
+.awen-resenas-header {
+  width: 100% !important;
+  background: var(--_resh-bg, #f4e8e1) !important;
+  padding-top: var(--_resh-pt, 64px) !important;
+  padding-bottom: var(--_resh-pb, 32px) !important;
+}
+
+.awen-resenas-header__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-resenas-header__tag {
+  display: inline-block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_resh-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_resh-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_resh-bg, #f4e8e1) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-resenas-header__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_resh-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+}
+
+.awen-resenas-header__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_resh-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  max-width: 520px !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Encabezado reseñas",
+  "tag": "section",
+  "class": "awen-section awen-section--resenas-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "LO QUE DICEN NUESTROS CLIENTES"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Testimonios de nuestros clientes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Relleno superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Relleno inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Encabezado reseñas"
+    }
+  ]
+}
+{% endschema %}

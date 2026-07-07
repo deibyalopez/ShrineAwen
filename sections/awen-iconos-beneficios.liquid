@@ -1,0 +1,317 @@
+{%- assign s = section.settings -%}
+<div class="awen-iconos-beneficios awen-iconos-beneficios--{{ section.id }} awen-iconos-beneficios--{{ s.direccion }} awen-iconos-beneficios--{{ s.alineacion }}" style="--icono-size: {{ s.tamano_icono }}px; --icono-color: {{ s.color_texto }};">
+  {% for i in (1..3) %}
+    {% if i == 1 %}
+      {% assign icono_tipo  = s.icono_1_tipo %}
+      {% assign icono_svg   = s.icono_1_svg %}
+      {% assign icono_img   = s.icono_1_imagen %}
+      {% assign icono_texto = s.icono_1_texto %}
+    {% elsif i == 2 %}
+      {% assign icono_tipo  = s.icono_2_tipo %}
+      {% assign icono_svg   = s.icono_2_svg %}
+      {% assign icono_img   = s.icono_2_imagen %}
+      {% assign icono_texto = s.icono_2_texto %}
+    {% elsif i == 3 %}
+      {% assign icono_tipo  = s.icono_3_tipo %}
+      {% assign icono_svg   = s.icono_3_svg %}
+      {% assign icono_img   = s.icono_3_imagen %}
+      {% assign icono_texto = s.icono_3_texto %}
+    {% endif %}
+
+    {% if icono_texto != blank %}
+      <div class="awen-iconos-beneficios__item">
+        <div class="awen-iconos-beneficios__icono">
+          {% if icono_tipo == 'imagen' and icono_img != blank %}
+            <img src="{{ icono_img | image_url: width: 40 }}" alt="{{ icono_texto }}" loading="lazy" class="awen-iconos-beneficios__img-custom">
+          {% elsif icono_svg != blank %}
+            <img src="https://unpkg.com/lucide-static@latest/icons/{{ icono_svg }}.svg" alt="{{ icono_texto }}" loading="lazy" class="awen-iconos-beneficios__img-svg">
+          {% else %}
+            <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="{{ icono_texto }}" loading="lazy" class="awen-iconos-beneficios__img-svg">
+          {% endif %}
+        </div>
+        <span class="awen-iconos-beneficios__texto">{{ icono_texto }}</span>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<style>
+  .awen-iconos-beneficios--{{ section.id }} .awen-iconos-beneficios__icono svg {
+    width: var(--icono-size, 18px) !important;
+    height: var(--icono-size, 18px) !important;
+    color: {{ s.color_texto }} !important;
+    fill: none !important;
+    stroke: {{ s.color_texto }} !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+</style>
+
+{% stylesheet %}
+.awen-iconos-beneficios {
+  display: flex !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 8px 0 !important;
+  flex-wrap: wrap !important;
+}
+
+.awen-iconos-beneficios--horizontal {
+  flex-direction: row !important;
+}
+
+.awen-iconos-beneficios--vertical {
+  flex-direction: column !important;
+}
+
+.awen-iconos-beneficios--izquierda {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+.awen-iconos-beneficios--centro {
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.awen-iconos-beneficios--derecha {
+  justify-content: flex-end !important;
+  align-items: flex-end !important;
+}
+
+.awen-iconos-beneficios--vertical.awen-iconos-beneficios--izquierda .awen-iconos-beneficios__item,
+.awen-iconos-beneficios--vertical.awen-iconos-beneficios--centro .awen-iconos-beneficios__item,
+.awen-iconos-beneficios--vertical.awen-iconos-beneficios--derecha .awen-iconos-beneficios__item {
+  width: 100% !important;
+}
+
+.awen-iconos-beneficios__item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.awen-iconos-beneficios__icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--icono-size, 18px) !important;
+  height: var(--icono-size, 18px) !important;
+  flex-shrink: 0 !important;
+}
+
+.awen-iconos-beneficios__img-svg {
+  width: var(--icono-size, 18px) !important;
+  height: var(--icono-size, 18px) !important;
+}
+
+.awen-iconos-beneficios__img-custom {
+  width: var(--icono-size, 18px) !important;
+  height: var(--icono-size, 18px) !important;
+  object-fit: contain !important;
+}
+
+.awen-iconos-beneficios__texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: calc(var(--icono-size, 18px) * 0.7) !important;
+  font-weight: 500 !important;
+  color: var(--icono-color, #6e4b35) !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initIconosBeneficios(sec) {
+    if (!sec || sec._awenIbInit) return;
+    sec._awenIbInit = true;
+    var imgs = sec.querySelectorAll('.awen-iconos-beneficios__img-svg');
+    imgs.forEach(function (img) {
+      var url = img.src;
+      fetch(url)
+        .then(function (r) { return r.text(); })
+        .then(function (svgText) {
+          var div = document.createElement('div');
+          div.innerHTML = svgText.trim();
+          var svg = div.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          img.parentNode.replaceChild(svg, img);
+        });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-iconos-beneficios');
+    Array.prototype.forEach.call(secciones, initIconosBeneficios);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Iconos beneficios",
+  "tag": "section",
+  "class": "awen-section awen-section--iconos-beneficios",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direccion",
+      "label": "Dirección",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal (lado a lado)" },
+        { "value": "vertical", "label": "Vertical (uno debajo de otro)" }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "select",
+      "id": "alineacion",
+      "label": "Alineación",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "izquierda"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Color de íconos y texto",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "range",
+      "id": "tamano_icono",
+      "label": "Tamaño del ícono",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Ícono 1"
+    },
+    {
+      "type": "select",
+      "id": "icono_1_tipo",
+      "label": "Tipo de ícono",
+      "options": [
+        { "value": "lucide", "label": "Nombre de ícono (Lucide)" },
+        { "value": "imagen", "label": "Imagen personalizada" }
+      ],
+      "default": "lucide"
+    },
+    {
+      "type": "text",
+      "id": "icono_1_svg",
+      "label": "Nombre del ícono Lucide",
+      "default": "leaf",
+      "info": "Ej: leaf, shield, heart, star, zap, clock, truck, award. Ver todos en lucide.dev"
+    },
+    {
+      "type": "image_picker",
+      "id": "icono_1_imagen",
+      "label": "Imagen del ícono (si usas imagen)"
+    },
+    {
+      "type": "text",
+      "id": "icono_1_texto",
+      "label": "Texto del ícono",
+      "default": "Natural"
+    },
+    {
+      "type": "header",
+      "content": "Ícono 2"
+    },
+    {
+      "type": "select",
+      "id": "icono_2_tipo",
+      "label": "Tipo de ícono",
+      "options": [
+        { "value": "lucide", "label": "Nombre de ícono (Lucide)" },
+        { "value": "imagen", "label": "Imagen personalizada" }
+      ],
+      "default": "lucide"
+    },
+    {
+      "type": "text",
+      "id": "icono_2_svg",
+      "label": "Nombre del ícono Lucide",
+      "default": "shield-check",
+      "info": "Ej: leaf, shield, heart, star, zap, clock, truck, award. Ver todos en lucide.dev"
+    },
+    {
+      "type": "image_picker",
+      "id": "icono_2_imagen",
+      "label": "Imagen del ícono (si usas imagen)"
+    },
+    {
+      "type": "text",
+      "id": "icono_2_texto",
+      "label": "Texto del ícono",
+      "default": "Certificado"
+    },
+    {
+      "type": "header",
+      "content": "Ícono 3"
+    },
+    {
+      "type": "select",
+      "id": "icono_3_tipo",
+      "label": "Tipo de ícono",
+      "options": [
+        { "value": "lucide", "label": "Nombre de ícono (Lucide)" },
+        { "value": "imagen", "label": "Imagen personalizada" }
+      ],
+      "default": "lucide"
+    },
+    {
+      "type": "text",
+      "id": "icono_3_svg",
+      "label": "Nombre del ícono Lucide",
+      "default": "truck",
+      "info": "Ej: leaf, shield, heart, star, zap, clock, truck, award. Ver todos en lucide.dev"
+    },
+    {
+      "type": "image_picker",
+      "id": "icono_3_imagen",
+      "label": "Imagen del ícono (si usas imagen)"
+    },
+    {
+      "type": "text",
+      "id": "icono_3_texto",
+      "label": "Texto del ícono",
+      "default": "Envío gratis"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Iconos beneficios"
+    }
+  ]
+}
+{% endschema %}

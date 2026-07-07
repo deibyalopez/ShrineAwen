@@ -1,0 +1,305 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-nosotros-manifiesto awen-nosotros-manifiesto--{{ section.id }}">
+  <div class="awen-nosotros-manifiesto__contenedor">
+    <div class="awen-nosotros-manifiesto__visor">
+      {% for block in section.blocks %}
+        {% if block.type == 'frase' %}
+          <p class="awen-nosotros-manifiesto__frase" data-manif-idx="{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.texto }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% for block in section.blocks %}
+      {% if block.type == 'cierre' %}
+        <p class="awen-nosotros-manifiesto__cierre" {{ block.shopify_attributes }}>{{ block.settings.texto }}</p>
+      {% endif %}
+    {% endfor %}
+    <div class="awen-nosotros-manifiesto__dots">
+      {% for block in section.blocks %}
+        {% if block.type == 'frase' %}
+          <button class="awen-nosotros-manifiesto__dot{% if forloop.index0 == 0 %} awen-nosotros-manifiesto__dot--activo{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Frase {{ forloop.index }}"></button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .awen-nosotros-manifiesto--{{ section.id }} {
+    --_manif-bg: {{ s.color_fondo }};
+    --_manif-texto: {{ s.color_texto }};
+    --_manif-cierre: {{ s.color_cierre }};
+    --_manif-pt: {{ s.padding_top }}px;
+    --_manif-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-nosotros-manifiesto {
+  width: 100% !important;
+  background: var(--_manif-bg, #fcf3ed) !important;
+  padding-top: var(--_manif-pt, 96px) !important;
+  padding-bottom: var(--_manif-pb, 96px) !important;
+}
+
+.awen-nosotros-manifiesto__contenedor {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 24px !important;
+}
+
+.awen-nosotros-manifiesto__visor {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 100px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 750px) {
+  .awen-nosotros-manifiesto__visor {
+    min-height: 130px !important;
+  }
+}
+
+.awen-nosotros-manifiesto__frase {
+  position: absolute !important;
+  width: 100% !important;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(22px, 3.5vw, 36px) !important;
+  font-weight: 600 !important;
+  color: var(--_manif-texto, #6e4b35) !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  filter: blur(4px) !important;
+  transition: opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              filter 600ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  pointer-events: none !important;
+}
+
+.awen-nosotros-manifiesto__frase--activa {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  filter: blur(0) !important;
+  position: relative !important;
+  pointer-events: auto !important;
+}
+
+.awen-nosotros-manifiesto__cierre {
+  font-family: var(--font-body, inherit) !important;
+  font-size: clamp(15px, 2vw, 18px) !important;
+  font-weight: 400 !important;
+  color: var(--_manif-cierre, #936047) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+.awen-nosotros-manifiesto__dots {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin-top: 8px !important;
+}
+
+.awen-nosotros-manifiesto__dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  background: rgba(110, 75, 53, 0.20) !important;
+  box-shadow:
+    inset 1px 1px 2px rgba(110, 75, 53, 0.10),
+    inset -1px -1px 2px rgba(255, 250, 245, 0.60) !important;
+  transition: background 300ms ease, transform 300ms ease !important;
+}
+
+.awen-nosotros-manifiesto__dot--activo {
+  background: #6e4b35 !important;
+  transform: scale(1.3) !important;
+  box-shadow:
+    2px 2px 4px rgba(110, 75, 53, 0.15),
+    -1px -1px 3px rgba(255, 250, 245, 0.50) !important;
+}
+
+.awen-nosotros-manifiesto__dot:hover {
+  background: rgba(110, 75, 53, 0.40) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initManifiesto(sec) {
+    if (!sec || sec._awenManifInit) return;
+    sec._awenManifInit = true;
+
+    var frases = sec.querySelectorAll('.awen-nosotros-manifiesto__frase');
+    var dots = sec.querySelectorAll('.awen-nosotros-manifiesto__dot');
+    var total = frases.length;
+    if (total < 1) return;
+    var actual = 0;
+    var timer = null;
+
+    function mostrar(idx) {
+      if (idx === actual && frases[idx].classList.contains('awen-nosotros-manifiesto__frase--activa')) return;
+      actual = idx;
+      frases.forEach(function (f, i) {
+        f.classList.toggle('awen-nosotros-manifiesto__frase--activa', i === idx);
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('awen-nosotros-manifiesto__dot--activo', i === idx);
+      });
+    }
+
+    function siguiente() {
+      mostrar((actual + 1) % total);
+    }
+
+    function iniciarTimer() {
+      clearInterval(timer);
+      timer = setInterval(siguiente, 3500);
+    }
+
+    mostrar(0);
+    iniciarTimer();
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        mostrar(parseInt(dot.dataset.dot));
+        iniciarTimer();
+      });
+    });
+
+    var observed = false;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !observed) {
+          observed = true;
+          mostrar(0);
+          iniciarTimer();
+        }
+        if (!entry.isIntersecting) {
+          clearInterval(timer);
+          observed = false;
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(sec);
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-nosotros-manifiesto');
+    Array.prototype.forEach.call(secciones, initManifiesto);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Manifiesto",
+  "tag": "section",
+  "class": "awen-section awen-section--nosotros-manifiesto",
+  "settings": [
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_cierre",
+      "label": "Cierre",
+      "default": "#936047"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frase",
+      "name": "Frase",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "texto",
+          "label": "Frase",
+          "default": "Creemos que ya tienes todo lo necesario para sanar."
+        }
+      ]
+    },
+    {
+      "type": "cierre",
+      "name": "Cierre",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "texto",
+          "label": "Texto de cierre",
+          "default": "Por eso existe Awen."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Manifiesto",
+      "blocks": [
+        { "type": "frase", "settings": { "texto": "Creemos que ya tienes todo lo necesario para sanar." } },
+        { "type": "frase", "settings": { "texto": "Que la calma no se compra: se recupera." } },
+        { "type": "frase", "settings": { "texto": "Que la naturaleza no es un recurso, es un regalo." } },
+        { "type": "frase", "settings": { "texto": "Y que cuidar tu mente también es cuidar tu espíritu." } },
+        { "type": "cierre", "settings": { "texto": "Por eso existe Awen." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

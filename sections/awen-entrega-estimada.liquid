@@ -1,0 +1,355 @@
+{%- assign s = section.settings -%}
+
+<div
+  class="awen-entrega-estimada awen-entrega-estimada--{{ section.id }}"
+  data-hora-corte="{{ s.hora_corte }}"
+  data-minuto-corte="{{ s.minuto_corte }}"
+  data-dias-min="{{ s.dias_min }}"
+  data-dias-max="{{ s.dias_max }}"
+  data-texto-antes="{{ s.texto_antes | escape }}"
+  data-texto-despues="{{ s.texto_despues | escape }}">
+  {% if s.lucide_icono != blank %}
+    <span class="awen-entrega-estimada__icono" aria-hidden="true">
+      <img
+        src="https://unpkg.com/lucide-static@latest/icons/{{ s.lucide_icono }}.svg"
+        alt=""
+        loading="lazy"
+        class="awen-entrega-estimada__icono-img"
+        width="18"
+        height="18"
+      >
+    </span>
+  {% endif %}
+  <span class="awen-entrega-estimada__texto" id="awen-entrega-estimada-texto-{{ section.id }}">{{ s.texto_cargando }}</span>
+</div>
+
+<style>
+  .awen-entrega-estimada--{{ section.id }} {
+    --_ent-icono: {{ s.color_icono }};
+    --_ent-texto: {{ s.color_texto }};
+    --_ent-negrita: {{ s.color_negrita }};
+    --_ent-align: {{ s.alineacion }};
+    --_ent-pt: {{ s.padding_top }}px;
+    --_ent-pb: {{ s.padding_bottom }}px;
+  }
+
+  .awen-entrega-estimada--{{ section.id }} .awen-entrega-estimada__icono-svg {
+    stroke: {{ s.color_icono }} !important;
+  }
+</style>
+
+{% stylesheet %}
+.awen-entrega-estimada {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: var(--_ent-align, flex-start) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding-top: var(--_ent-pt, 6px) !important;
+  padding-bottom: var(--_ent-pb, 6px) !important;
+}
+
+.awen-entrega-estimada__icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+}
+
+.awen-entrega-estimada__icono-svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: var(--_ent-icono, #6e4b35) !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-entrega-estimada__texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--_ent-texto, #936047) !important;
+  line-height: 1.45 !important;
+}
+
+.awen-entrega-estimada__texto strong {
+  font-weight: 600 !important;
+  color: var(--_ent-negrita, #6e4b35) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initEntregaEstimada(sec) {
+    if (!sec || sec._awenEntregaInit) return;
+    sec._awenEntregaInit = true;
+
+    var img = sec.querySelector('.awen-entrega-estimada__icono-img');
+    if (img) {
+      fetch(img.src)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var d = document.createElement('div');
+          d.innerHTML = t.trim();
+          var svg = d.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          svg.classList.add('awen-entrega-estimada__icono-svg');
+          img.parentNode.replaceChild(svg, img);
+        });
+    }
+
+    var textEl = sec.querySelector('.awen-entrega-estimada__texto');
+    if (!textEl) return;
+    var timeZone = 'America/Bogota';
+    var cutHour = parseInt(sec.getAttribute('data-hora-corte'), 10);
+    var cutMinute = parseInt(sec.getAttribute('data-minuto-corte'), 10);
+    var minDias = parseInt(sec.getAttribute('data-dias-min'), 10);
+    var maxDias = parseInt(sec.getAttribute('data-dias-max'), 10);
+    var textoAntes = sec.getAttribute('data-texto-antes') || '';
+    var textoDespues = sec.getAttribute('data-texto-despues') || '';
+
+    function getBogotaNow() {
+      var now = new Date();
+      var f = new Intl.DateTimeFormat('en-US', {
+        timeZone: timeZone, weekday: 'short', year: 'numeric',
+        month: 'numeric', day: 'numeric', hour: 'numeric',
+        minute: 'numeric', hour12: false
+      });
+      var parts = f.formatToParts(now);
+      var get = function (type) {
+        var p = parts.find(function (x) { return x.type === type; });
+        return p ? p.value : '';
+      };
+      return {
+        weekday: get('weekday'),
+        year: parseInt(get('year')), month: parseInt(get('month')),
+        day: parseInt(get('day')), hour: parseInt(get('hour')),
+        minute: parseInt(get('minute'))
+      };
+    }
+
+    function addDays(date, days) {
+      var r = new Date(date);
+      r.setDate(r.getDate() + days);
+      return r;
+    }
+
+    function formatDate(date) {
+      return new Intl.DateTimeFormat('es-CO', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      }).format(date);
+    }
+
+    function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+    function afterCut(h, m) {
+      return h > cutHour || (h === cutHour && m >= cutMinute);
+    }
+
+    function skipWeekend(date, days) {
+      var result = new Date(date);
+      var added = 0;
+      while (added < days) {
+        result.setDate(result.getDate() + 1);
+        var dow = result.getDay();
+        if (dow !== 0) added++;
+      }
+      return result;
+    }
+
+    function isTomorrow(date, today) {
+      var tomorrow = addDays(today, 1);
+      return date.getFullYear() === tomorrow.getFullYear() &&
+             date.getMonth() === tomorrow.getMonth() &&
+             date.getDate() === tomorrow.getDate();
+    }
+
+    function label(date, today) {
+      if (isTomorrow(date, today)) return 'mañana';
+      return cap(formatDate(date));
+    }
+
+    var now = getBogotaNow();
+    var today = new Date(now.year, now.month - 1, now.day);
+    var base = afterCut(now.hour, now.minute) ? addDays(today, 1) : today;
+    if (base.getDay() === 0) base = addDays(base, 1);
+
+    var minDate = skipWeekend(base, minDias);
+    var maxDate = skipWeekend(base, maxDias);
+
+    var minLabel = label(minDate, today);
+    var maxLabel = label(maxDate, today);
+
+    textEl.innerHTML = textoAntes + ' <strong>' + minLabel + '</strong> y <strong>' + maxLabel + '</strong>' + textoDespues;
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-entrega-estimada');
+    Array.prototype.forEach.call(secciones, initEntregaEstimada);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Entrega estimada",
+  "tag": "section",
+  "class": "awen-section awen-section--entrega-estimada",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Ícono"
+    },
+    {
+      "type": "text",
+      "id": "lucide_icono",
+      "label": "Ícono Lucide",
+      "default": "truck",
+      "info": "Ej: truck, package, clock, calendar, map-pin"
+    },
+    {
+      "type": "header",
+      "content": "Textos"
+    },
+    {
+      "type": "text",
+      "id": "texto_cargando",
+      "label": "Texto mientras carga",
+      "default": "Calculando fecha estimada..."
+    },
+    {
+      "type": "text",
+      "id": "texto_antes",
+      "label": "Texto antes de las fechas",
+      "default": "Comprando ya, recibes entre"
+    },
+    {
+      "type": "text",
+      "id": "texto_despues",
+      "label": "Texto después de las fechas",
+      "default": "."
+    },
+    {
+      "type": "header",
+      "content": "Configuración de envío"
+    },
+    {
+      "type": "range",
+      "id": "hora_corte",
+      "label": "Hora de corte",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "info": "Pedidos después de esta hora se procesan al día siguiente"
+    },
+    {
+      "type": "range",
+      "id": "minuto_corte",
+      "label": "Minuto de corte",
+      "min": 0,
+      "max": 45,
+      "step": 15,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "dias_min",
+      "label": "Días hábiles mínimo",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "dias_max",
+      "label": "Días hábiles máximo",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Ícono",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_negrita",
+      "label": "Fechas en negrita",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "select",
+      "id": "alineacion",
+      "label": "Alineación",
+      "options": [
+        { "value": "flex-start", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "flex-end", "label": "Derecha" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Entrega estimada"
+    }
+  ]
+}
+{% endschema %}

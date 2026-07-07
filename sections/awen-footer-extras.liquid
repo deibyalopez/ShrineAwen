@@ -1,0 +1,308 @@
+{%- assign s = section.settings -%}
+
+<div class="awen-footer-extras awen-footer-extras--{{ section.id }}">
+  <div class="awen-footer-extras__contenedor">
+    {% for block in section.blocks %}
+      <div class="awen-footer-extras__item" {{ block.shopify_attributes }}>
+        {% case block.type %}
+          {% when 'texto' %}
+            <div class="awen-footer-extras__texto">{{ block.settings.texto }}</div>
+          {% when 'imagen' %}
+            <div class="awen-footer-extras__imagen">
+              {% if block.settings.enlace != blank %}<a href="{{ block.settings.enlace }}">{% endif %}
+                <img
+                  src="{{ block.settings.imagen | image_url: width: 800 }}"
+                  alt="{{ block.settings.alt }}"
+                  loading="lazy"
+                  class="awen-footer-extras__img"
+                  style="max-width: {{ block.settings.ancho }}px;"
+                >
+              {% if block.settings.enlace != blank %}</a>{% endif %}
+            </div>
+          {% when 'copyright' %}
+            <div class="awen-footer-extras__copyright">
+              &copy; {{ 'now' | date: '%Y' }} {{ block.settings.nombre }}
+            </div>
+          {% when 'social' %}
+            <div class="awen-footer-extras__social">
+              {% if block.settings.facebook != blank %}
+                <a href="{{ block.settings.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+              {% endif %}
+              {% if block.settings.instagram != blank %}
+                <a href="{{ block.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              {% endif %}
+              {% if block.settings.tiktok != blank %}
+                <a href="{{ block.settings.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78 2.92 2.92 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.57 6.33 6.33 0 0 0 9.37 22a6.33 6.33 0 0 0 6.38-6.22V9.4a8.16 8.16 0 0 0 3.84.96V7.18a4.85 4.85 0 0 1-.01-.49z"/></svg>
+                </a>
+              {% endif %}
+              {% if block.settings.youtube != blank %}
+                <a href="{{ block.settings.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3 3 0 0 0-2.12-2.12C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.57A3 3 0 0 0 .5 6.19 31.25 31.25 0 0 0 0 12a31.25 31.25 0 0 0 .5 5.81 3 3 0 0 0 2.12 2.12c1.84.57 9.38.57 9.38.57s7.54 0 9.38-.57a3 3 0 0 0 2.12-2.12A31.25 31.25 0 0 0 24 12a31.25 31.25 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+                </a>
+              {% endif %}
+              {% if block.settings.whatsapp != blank %}
+                <a href="{{ block.settings.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zm-5.42 7.4A9.87 9.87 0 0 1 7 20.15l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89a9.87 9.87 0 0 1 7 2.9 9.87 9.87 0 0 1 2.9 7.02c0 5.46-4.44 9.9-9.9 9.9zm8.41-18.31A11.82 11.82 0 0 0 12.05.18C5.5.18.16 5.5.16 12.05c0 2.1.55 4.14 1.58 5.95L0 24l6.16-1.62a11.82 11.82 0 0 0 5.89 1.58c6.55 0 11.89-5.32 11.89-11.87a11.82 11.82 0 0 0-3.48-8.42z"/></svg>
+                </a>
+              {% endif %}
+            </div>
+          {% when 'politicas' %}
+            <div class="awen-footer-extras__politicas">
+              {% for policy in shop.policies %}
+                {% if policy != blank %}
+                  <a href="{{ policy.url }}">{{ policy.title }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+        {% endcase %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+.awen-footer-extras {
+  width: 100% !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  border-top: 1px solid rgba(193, 162, 133, 0.20) !important;
+}
+
+.awen-footer-extras__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 20px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+  text-align: center !important;
+}
+
+@media (min-width: 750px) {
+  .awen-footer-extras__contenedor {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+}
+
+.awen-footer-extras__item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 750px) {
+  .awen-footer-extras__item {
+    justify-content: flex-start !important;
+  }
+}
+
+.awen-footer-extras__texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 12px !important;
+  color: #936047 !important;
+  line-height: 1.5 !important;
+}
+
+.awen-footer-extras__texto p {
+  margin: 0 !important;
+}
+
+.awen-footer-extras__copyright {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 12px !important;
+  color: #936047 !important;
+}
+
+.awen-footer-extras__imagen {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.awen-footer-extras__img {
+  display: block !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+.awen-footer-extras__social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.awen-footer-extras__social a {
+  color: #6e4b35 !important;
+  opacity: 0.5 !important;
+  transition: opacity 200ms ease !important;
+  display: flex !important;
+}
+
+.awen-footer-extras__social a:hover {
+  opacity: 1 !important;
+}
+
+.awen-footer-extras__politicas {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 16px !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 750px) {
+  .awen-footer-extras__politicas {
+    justify-content: flex-start !important;
+  }
+}
+
+.awen-footer-extras__politicas a {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 12px !important;
+  color: #936047 !important;
+  text-decoration: none !important;
+  transition: color 200ms ease !important;
+}
+
+.awen-footer-extras__politicas a:hover {
+  color: #6e4b35 !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Footer extras",
+  "tag": "div",
+  "class": "awen-section awen-section--footer-extras",
+  "max_blocks": 8,
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "copyright",
+      "name": "Copyright",
+      "settings": [
+        {
+          "type": "text",
+          "id": "nombre",
+          "label": "Nombre de la empresa",
+          "default": "Awen by Inspirae SAS"
+        }
+      ]
+    },
+    {
+      "type": "texto",
+      "name": "Texto",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "texto",
+          "label": "Texto",
+          "default": "<p>Una marca de <strong>Inspirae SAS</strong></p>"
+        }
+      ]
+    },
+    {
+      "type": "imagen",
+      "name": "Imagen",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Imagen"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Texto alternativo",
+          "default": "Medios de pago"
+        },
+        {
+          "type": "range",
+          "id": "ancho",
+          "label": "Ancho máximo",
+          "min": 60,
+          "max": 500,
+          "step": 10,
+          "unit": "px",
+          "default": 200
+        },
+        {
+          "type": "url",
+          "id": "enlace",
+          "label": "Enlace (opcional)"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Redes sociales",
+      "settings": [
+        {
+          "type": "url",
+          "id": "facebook",
+          "label": "Facebook"
+        },
+        {
+          "type": "url",
+          "id": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "type": "url",
+          "id": "tiktok",
+          "label": "TikTok"
+        },
+        {
+          "type": "url",
+          "id": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "type": "url",
+          "id": "whatsapp",
+          "label": "WhatsApp"
+        }
+      ]
+    },
+    {
+      "type": "politicas",
+      "name": "Políticas",
+      "settings": []
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Footer extras",
+      "blocks": [
+        {
+          "type": "copyright",
+          "settings": {
+            "nombre": "Awen by Inspirae SAS"
+          }
+        },
+        {
+          "type": "politicas"
+        },
+        {
+          "type": "social",
+          "settings": {
+            "instagram": "https://www.instagram.com/awenbotic/",
+            "tiktok": "https://www.tiktok.com/@awenbotic",
+            "facebook": "https://www.facebook.com/"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

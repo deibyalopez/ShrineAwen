@@ -1,0 +1,107 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-contacto-hero awen-contacto-hero--{{ section.id }}">
+  {% if s.imagen %}
+    <div class="awen-contacto-hero__bg">
+      {{ s.imagen | image_url: width: 3840 | image_tag: class: 'awen-contacto-hero__bg-img', widths: '800, 1200, 1600, 2400, 3840', sizes: '100vw', loading: 'eager' }}
+    </div>
+    <div class="awen-contacto-hero__overlay"></div>
+  {% endif %}
+  <div class="awen-contacto-hero__contenido">
+    {% if s.eyebrow != blank %}<span class="awen-contacto-hero__eyebrow">{{ s.eyebrow }}</span>{% endif %}
+    {% if s.titulo != blank %}<h1 class="awen-contacto-hero__titulo">{{ s.titulo }}</h1>{% endif %}
+    {% if s.apoyo != blank %}<p class="awen-contacto-hero__apoyo">{{ s.apoyo }}</p>{% endif %}
+  </div>
+</section>
+
+<style>
+  .awen-contacto-hero--{{ section.id }} {
+    --_ch-bg: {{ s.color_fondo }};
+    --_ch-titulo: {{ s.color_titulo }};
+    --_ch-texto: {{ s.color_texto }};
+    --_ch-pt: {{ s.padding_top }}px;
+    --_ch-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-contacto-hero {
+  position: relative !important;
+  width: 100% !important;
+  background: var(--_ch-bg, #f4e8e1) !important;
+  padding: var(--_ch-pt, 64px) 20px var(--_ch-pb, 64px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.awen-contacto-hero__bg { position: absolute !important; inset: 0 !important; z-index: 0 !important; }
+.awen-contacto-hero__bg-img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.awen-contacto-hero__overlay { position: absolute !important; inset: 0 !important; background: linear-gradient(180deg, rgba(110, 75, 53, 0.30) 0%, rgba(60, 38, 22, 0.50) 100%) !important; z-index: 1 !important; }
+
+.awen-contacto-hero__contenido {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 680px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.awen-contacto-hero__eyebrow {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_ch-texto, #c1a285) !important;
+}
+
+.awen-contacto-hero:has(.awen-contacto-hero__bg) .awen-contacto-hero__eyebrow { color: rgba(252, 243, 237, 0.70) !important; }
+.awen-contacto-hero:has(.awen-contacto-hero__bg) .awen-contacto-hero__titulo { color: #fcf3ed !important; }
+.awen-contacto-hero:has(.awen-contacto-hero__bg) .awen-contacto-hero__apoyo { color: rgba(252, 243, 237, 0.80) !important; }
+
+.awen-contacto-hero__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(26px, 4vw, 40px) !important;
+  font-weight: 700 !important;
+  color: var(--_ch-titulo, #6e4b35) !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+
+.awen-contacto-hero__apoyo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: clamp(14px, 1.8vw, 16px) !important;
+  font-weight: 400 !important;
+  color: var(--_ch-texto, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  max-width: 520px !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Contacto hero",
+  "tag": "section",
+  "class": "awen-section awen-section--contacto-hero",
+  "settings": [
+    { "type": "image_picker", "id": "imagen", "label": "Imagen de fondo (opcional)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ESTAMOS PARA TI" },
+    { "type": "textarea", "id": "titulo", "label": "Título", "default": "Hablemos. Tu bienestar merece respuesta." },
+    { "type": "textarea", "id": "apoyo", "label": "Apoyo", "default": "¿Tienes una duda, un pedido en camino o quieres contarnos tu experiencia? Estás a un mensaje de nosotros." },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#f4e8e1" },
+    { "type": "color", "id": "color_titulo", "label": "Título", "default": "#6e4b35" },
+    { "type": "color", "id": "color_texto", "label": "Texto", "default": "#936047" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "label": "Superior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Inferior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Awen · Contacto hero" }]
+}
+{% endschema %}

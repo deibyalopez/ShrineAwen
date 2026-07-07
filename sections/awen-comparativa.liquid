@@ -1,0 +1,658 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-comparativa awen-comparativa--{{ section.id }}">
+  <div class="awen-comparativa__contenedor">
+
+    {% if s.tag != blank %}
+      <span class="awen-comparativa__tag">{{ s.tag }}</span>
+    {% endif %}
+
+    {% if s.titulo != blank %}
+      <h2 class="awen-comparativa__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+
+    {% if s.subtitulo != blank %}
+      <p class="awen-comparativa__subtitulo">{{ s.subtitulo }}</p>
+    {% endif %}
+
+    <div class="awen-comparativa__tabla-outer{% if s.col_marca_imagen %} awen-comparativa__tabla-outer--con-img{% endif %}">
+      {% if s.col_marca_imagen %}
+        <div class="awen-comparativa__mockup">
+          <img
+            src="{{ s.col_marca_imagen | image_url: width: 200 }}"
+            alt="{{ s.col_marca }}"
+            loading="lazy"
+            class="awen-comparativa__mockup-img"
+          >
+        </div>
+      {% endif %}
+    <div class="awen-comparativa__tabla-wrap">
+      <table class="awen-comparativa__tabla">
+        <thead>
+          <tr>
+            <th class="awen-comparativa__th awen-comparativa__th--atributo">{{ s.col_atributo }}</th>
+            <th class="awen-comparativa__th awen-comparativa__th--marca">{{ s.col_marca }}</th>
+            <th class="awen-comparativa__th">{{ s.col_2 }}</th>
+            <th class="awen-comparativa__th awen-comparativa__col-4">{{ s.col_3 }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in section.blocks %}
+            <tr class="awen-comparativa__fila" {{ block.shopify_attributes }}>
+              <td class="awen-comparativa__td awen-comparativa__td--atributo">{{ block.settings.atributo }}</td>
+              <td class="awen-comparativa__td awen-comparativa__td--marca">
+                {% if block.settings.marca == 'si' %}
+                  <span class="awen-comparativa__check" aria-label="Sí">✓</span>
+                {% elsif block.settings.marca == 'no' %}
+                  <span class="awen-comparativa__cross" aria-label="No">✗</span>
+                {% elsif block.settings.marca == 'parcial' %}
+                  <span class="awen-comparativa__parcial" aria-label="Parcial">—</span>
+                {% else %}
+                  <span class="awen-comparativa__texto-libre">{{ block.settings.marca_texto }}</span>
+                {% endif %}
+              </td>
+              <td class="awen-comparativa__td">
+                {% if block.settings.col2 == 'si' %}
+                  <span class="awen-comparativa__check" aria-label="Sí">✓</span>
+                {% elsif block.settings.col2 == 'no' %}
+                  <span class="awen-comparativa__cross" aria-label="No">✗</span>
+                {% elsif block.settings.col2 == 'parcial' %}
+                  <span class="awen-comparativa__parcial" aria-label="Parcial">—</span>
+                {% else %}
+                  <span class="awen-comparativa__texto-libre">{{ block.settings.col2_texto }}</span>
+                {% endif %}
+              </td>
+              <td class="awen-comparativa__td awen-comparativa__col-4">
+                {% if block.settings.col3 == 'si' %}
+                  <span class="awen-comparativa__check" aria-label="Sí">✓</span>
+                {% elsif block.settings.col3 == 'no' %}
+                  <span class="awen-comparativa__cross" aria-label="No">✗</span>
+                {% elsif block.settings.col3 == 'parcial' %}
+                  <span class="awen-comparativa__parcial" aria-label="Parcial">—</span>
+                {% else %}
+                  <span class="awen-comparativa__texto-libre">{{ block.settings.col3_texto }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-comparativa--{{ section.id }} {
+    --_comp-bg: {{ s.color_fondo }};
+    --_comp-tag: {{ s.color_tag }};
+    --_comp-titulo: {{ s.color_titulo }};
+    --_comp-subtitulo: {{ s.color_subtitulo }};
+    --_comp-tabla-bg: {{ s.color_tabla_fondo }};
+    --_comp-tabla-borde: {{ s.color_tabla_borde }};
+    --_comp-th-bg: {{ s.color_encabezado_fondo }};
+    --_comp-th-color: {{ s.color_encabezado_texto }};
+    --_comp-td-color: {{ s.color_celda_texto }};
+    --_comp-marca-col: {{ s.color_columna_marca }};
+    --_comp-check: {{ s.color_check }};
+    --_comp-cross: {{ s.color_cross }};
+    --_comp-parcial: {{ s.color_parcial }};
+    --_comp-pt: {{ s.padding_top }}px;
+    --_comp-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-comparativa {
+  width: 100% !important;
+  background: var(--_comp-bg, #fcf3ed) !important;
+  padding-top: var(--_comp-pt, 64px) !important;
+  padding-bottom: var(--_comp-pb, 64px) !important;
+}
+
+.awen-comparativa__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-comparativa__tag {
+  display: inline-block !important;
+  align-self: center !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_comp-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_comp-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_comp-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-comparativa__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_comp-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+  max-width: 600px !important;
+}
+
+.awen-comparativa__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_comp-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 40px !important;
+  max-width: 520px !important;
+}
+
+.awen-comparativa__tabla-outer {
+  width: 100% !important;
+  max-width: 820px !important;
+  position: relative !important;
+}
+
+.awen-comparativa__tabla-outer--con-img {
+  margin-top: 60px !important;
+}
+
+.awen-comparativa__mockup {
+  position: absolute !important;
+  top: -55px !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.awen-comparativa__mockup-img {
+  height: 100px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 6px 16px rgba(110, 75, 53, 0.18)) !important;
+}
+
+.awen-comparativa__tabla-wrap {
+  width: 100% !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: var(--_comp-tabla-bg, #f4e8e1) !important;
+  border: 1px solid var(--_comp-tabla-borde, rgba(193, 162, 133, 0.22)) !important;
+  box-shadow:
+    5px 6px 16px rgba(110, 75, 53, 0.08),
+    -4px -5px 12px rgba(255, 250, 245, 0.70) !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.awen-comparativa__tabla {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+@media (min-width: 750px) {
+  .awen-comparativa__tabla {
+    min-width: 540px !important;
+  }
+}
+
+@media (max-width: 749px) {
+  .awen-comparativa__col-4 {
+    display: none !important;
+  }
+
+  .awen-comparativa__tabla-wrap {
+    overflow-x: hidden !important;
+  }
+
+  .awen-comparativa__th--atributo {
+    width: 50% !important;
+  }
+
+  .awen-comparativa__td,
+  .awen-comparativa__th {
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+  }
+}
+
+.awen-comparativa__th {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--_comp-th-color, #6e4b35) !important;
+  background: var(--_comp-th-bg, #ecddd2) !important;
+  padding: 14px 16px !important;
+  text-align: center !important;
+  border-bottom: 1px solid var(--_comp-tabla-borde, rgba(193, 162, 133, 0.22)) !important;
+}
+
+.awen-comparativa__th--atributo {
+  text-align: left !important;
+  width: 45% !important;
+}
+
+.awen-comparativa__th--marca {
+  background: var(--_comp-marca-col, rgba(110, 75, 53, 0.08)) !important;
+}
+
+.awen-comparativa__fila:not(:last-child) .awen-comparativa__td {
+  border-bottom: 1px solid var(--_comp-tabla-borde, rgba(193, 162, 133, 0.15)) !important;
+}
+
+.awen-comparativa__td {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_comp-td-color, #6e4b35) !important;
+  padding: 14px 16px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.awen-comparativa__td--atributo {
+  text-align: left !important;
+  font-weight: 500 !important;
+  color: var(--_comp-td-color, #6e4b35) !important;
+}
+
+.awen-comparativa__td--marca {
+  background: var(--_comp-marca-col, rgba(110, 75, 53, 0.05)) !important;
+}
+
+.awen-comparativa__check {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--_comp-check, #6e4b35) !important;
+}
+
+.awen-comparativa__cross {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--_comp-cross, #c1a285) !important;
+}
+
+.awen-comparativa__parcial {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: var(--_comp-parcial, #c1a285) !important;
+}
+
+.awen-comparativa__texto-libre {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--_comp-td-color, #936047) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initComparativa(sec) {
+    if (!sec || sec._awenCompInit) return;
+    sec._awenCompInit = true;
+    var mockup = sec.querySelector('.awen-comparativa__mockup');
+    var th = sec.querySelector('.awen-comparativa__th--marca');
+    if (!mockup || !th) return;
+    function posicionar() {
+      var outer = sec.querySelector('.awen-comparativa__tabla-outer');
+      if (!outer) return;
+      var outerRect = outer.getBoundingClientRect();
+      var thRect = th.getBoundingClientRect();
+      var centroTh = thRect.left + thRect.width / 2 - outerRect.left;
+      var imgW = mockup.offsetWidth || 80;
+      mockup.style.left = (centroTh - imgW / 2) + 'px';
+    }
+    posicionar();
+    window.addEventListener('resize', posicionar);
+    setTimeout(posicionar, 200);
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-comparativa');
+    Array.prototype.forEach.call(secciones, initComparativa);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Comparativa",
+  "tag": "section",
+  "class": "awen-section awen-section--comparativa",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "ELECCIÓN INTELIGENTE"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "No todo lo que te calma actúa igual en tu cuerpo"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Encabezados de columnas"
+    },
+    {
+      "type": "text",
+      "id": "col_atributo",
+      "label": "Columna 1 — Atributo",
+      "default": "Atributo"
+    },
+    {
+      "type": "text",
+      "id": "col_marca",
+      "label": "Columna 2 — Tu marca",
+      "default": "Awen"
+    },
+    {
+      "type": "image_picker",
+      "id": "col_marca_imagen",
+      "label": "Mockup del producto (opcional)",
+      "info": "Se muestra encima del nombre en el encabezado de la columna"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Columna 3",
+      "default": "Pastillas"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Columna 4",
+      "default": "Otros"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Sección"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo de la sección",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Tabla"
+    },
+    {
+      "type": "color",
+      "id": "color_tabla_fondo",
+      "label": "Fondo de la tabla",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_tabla_borde",
+      "label": "Bordes",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "color",
+      "id": "color_encabezado_fondo",
+      "label": "Fondo del encabezado",
+      "default": "#ecddd2"
+    },
+    {
+      "type": "color",
+      "id": "color_encabezado_texto",
+      "label": "Texto del encabezado",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_celda_texto",
+      "label": "Texto de celdas",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_columna_marca",
+      "label": "Fondo columna de tu marca",
+      "default": "#f9f0e8"
+    },
+    {
+      "type": "color",
+      "id": "color_check",
+      "label": "Color del ✓",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_cross",
+      "label": "Color del ✗",
+      "default": "#c1a285"
+    },
+    {
+      "type": "color",
+      "id": "color_parcial",
+      "label": "Color del —",
+      "default": "#c1a285"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fila",
+      "name": "Fila",
+      "settings": [
+        {
+          "type": "text",
+          "id": "atributo",
+          "label": "Atributo",
+          "default": "Beneficio"
+        },
+        {
+          "type": "header",
+          "content": "Tu marca"
+        },
+        {
+          "type": "select",
+          "id": "marca",
+          "label": "Valor",
+          "options": [
+            { "value": "si", "label": "✓ Sí" },
+            { "value": "no", "label": "✗ No" },
+            { "value": "parcial", "label": "— Parcial" },
+            { "value": "texto", "label": "Texto libre" }
+          ],
+          "default": "si"
+        },
+        {
+          "type": "text",
+          "id": "marca_texto",
+          "label": "Texto libre (si aplica)"
+        },
+        {
+          "type": "header",
+          "content": "Columna 3"
+        },
+        {
+          "type": "select",
+          "id": "col2",
+          "label": "Valor",
+          "options": [
+            { "value": "si", "label": "✓ Sí" },
+            { "value": "no", "label": "✗ No" },
+            { "value": "parcial", "label": "— Parcial" },
+            { "value": "texto", "label": "Texto libre" }
+          ],
+          "default": "no"
+        },
+        {
+          "type": "text",
+          "id": "col2_texto",
+          "label": "Texto libre (si aplica)"
+        },
+        {
+          "type": "header",
+          "content": "Columna 4"
+        },
+        {
+          "type": "select",
+          "id": "col3",
+          "label": "Valor",
+          "options": [
+            { "value": "si", "label": "✓ Sí" },
+            { "value": "no", "label": "✗ No" },
+            { "value": "parcial", "label": "— Parcial" },
+            { "value": "texto", "label": "Texto libre" }
+          ],
+          "default": "si"
+        },
+        {
+          "type": "text",
+          "id": "col3_texto",
+          "label": "Texto libre (si aplica)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Comparativa",
+      "blocks": [
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "Calma sin generar dependencia",
+            "marca": "si",
+            "col2": "no",
+            "col3": "si"
+          }
+        },
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "Ayuda a tu cuerpo a manejar el estrés de raíz",
+            "marca": "si",
+            "col2": "no",
+            "col3": "texto",
+            "col3_texto": "Algunos"
+          }
+        },
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "No te seda ni te deja en \"modo zombie\"",
+            "marca": "si",
+            "col2": "no",
+            "col3": "si"
+          }
+        },
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "Dosis a tu medida, gota a gota",
+            "marca": "si",
+            "col2": "no",
+            "col3": "no"
+          }
+        },
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "Sin alcohol",
+            "marca": "si",
+            "col2": "parcial",
+            "col3": "no"
+          }
+        },
+        {
+          "type": "fila",
+          "settings": {
+            "atributo": "Registro INVIMA",
+            "marca": "si",
+            "col2": "si",
+            "col3": "texto",
+            "col3_texto": "Algunos"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

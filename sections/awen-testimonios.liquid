@@ -1,0 +1,712 @@
+{%- assign s = section.settings -%}
+
+<section
+  class="awen-testimonios awen-testimonios--{{ section.id }}"
+  data-autoplay="{{ s.autoplay }}"
+  data-autoplay-velocidad="{{ s.autoplay_velocidad }}">
+  <div class="awen-testimonios__contenedor">
+
+    <div class="awen-testimonios__cabecera">
+      {% if s.tag != blank %}
+        <span class="awen-testimonios__tag{% if s.tag_recuadro %} awen-testimonios__tag--pill{% endif %}">{{ s.tag }}</span>
+      {% endif %}
+
+      {% if s.titulo != blank %}
+        <h2 class="awen-testimonios__titulo">{{ s.titulo }}</h2>
+      {% endif %}
+
+      {% if s.subtitulo != blank %}
+        <p class="awen-testimonios__subtitulo">{{ s.subtitulo }}</p>
+      {% endif %}
+    </div>
+
+    <div class="awen-testimonios__slider-zona">
+      <button class="awen-testimonios__flecha awen-testimonios__flecha--prev" aria-label="Anterior" data-dir="prev">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div class="awen-testimonios__slider" id="awen-testimonios-slider-{{ section.id }}">
+        {% for block in section.blocks %}
+          <div class="awen-testimonios__slide" {{ block.shopify_attributes }}>
+            <div class="awen-testimonios__slide-media">
+              {% if block.settings.video %}
+                {% if block.settings.thumbnail %}
+                  <img
+                    src="{{ block.settings.thumbnail | image_url: width: 600 }}"
+                    alt=""
+                    loading="lazy"
+                    class="awen-testimonios__poster"
+                  >
+                {% elsif block.settings.video.preview_image %}
+                  <img
+                    src="{{ block.settings.video.preview_image | image_url: width: 600 }}"
+                    alt=""
+                    loading="lazy"
+                    class="awen-testimonios__poster"
+                  >
+                {% endif %}
+                {{
+                  block.settings.video
+                  | video_tag:
+                    class: 'awen-testimonios__video',
+                    loop: true,
+                    muted: false,
+                    playsinline: true,
+                    controls: false,
+                    preload: 'none'
+                }}
+              {% else %}
+                <div class="awen-testimonios__slide-placeholder">
+                  {{ 'detailed-apparel-1' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+              <button class="awen-testimonios__play" aria-label="Reproducir video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6,3 20,12 6,21"/></svg>
+              </button>
+              <div class="awen-testimonios__barra-wrap">
+                <input type="range" class="awen-testimonios__barra" min="0" max="100" value="0" step="0.1">
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button class="awen-testimonios__flecha awen-testimonios__flecha--next" aria-label="Siguiente" data-dir="next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-testimonios--{{ section.id }} {
+    --_test-bg: {{ s.color_fondo }};
+    --_test-tag: {{ s.color_tag }};
+    --_test-titulo: {{ s.color_titulo }};
+    --_test-subtitulo: {{ s.color_subtitulo }};
+    --_test-card-bg: {{ s.color_card }};
+    --_test-radio: {{ s.radio_slide }}px;
+    --_test-pt: {{ s.padding_top }}px;
+    --_test-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-testimonios {
+  width: 100% !important;
+  background: var(--_test-bg, #fcf3ed) !important;
+  padding-top: var(--_test-pt, 64px) !important;
+  padding-bottom: var(--_test-pb, 64px) !important;
+  overflow: hidden !important;
+}
+
+.awen-testimonios__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+}
+
+.awen-testimonios__cabecera {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  margin-bottom: 40px !important;
+}
+
+.awen-testimonios__tag {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--_test-tag, #6e4b35) !important;
+  margin-bottom: 16px !important;
+  display: inline-block !important;
+}
+
+.awen-testimonios__tag--pill {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  border: 1.5px solid var(--_test-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  background: var(--_test-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-testimonios__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_test-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+}
+
+.awen-testimonios__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_test-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  max-width: 520px !important;
+}
+
+.awen-testimonios__slider-zona {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.awen-testimonios__slider {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  gap: 16px !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  scroll-behavior: auto !important;
+}
+
+.awen-testimonios__slider::-webkit-scrollbar {
+  display: none !important;
+}
+
+.awen-testimonios__slide {
+  flex: 0 0 220px !important;
+  scroll-snap-align: start !important;
+  border-radius: var(--_test-radio, 16px) !important;
+  overflow: hidden !important;
+  background: var(--_test-card-bg, #1a1a1a) !important;
+  box-shadow:
+    4px 5px 12px rgba(110, 75, 53, 0.08),
+    -3px -4px 10px rgba(255, 250, 245, 0.70) !important;
+}
+
+@media (min-width: 750px) {
+  .awen-testimonios__slide {
+    flex: 0 0 260px !important;
+  }
+}
+
+.awen-testimonios__slide-media {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 9 / 16 !important;
+  overflow: hidden !important;
+}
+
+.awen-testimonios__poster {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 1 !important;
+}
+
+.awen-testimonios__video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  cursor: pointer !important;
+}
+
+.awen-testimonios__slide-placeholder {
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--awen-soft-bg, #e8d6ca) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.awen-testimonios__play {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  padding: 0 0 0 3px !important;
+  background: rgba(252, 243, 237, 0.85) !important;
+  color: #6e4b35 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 260ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  z-index: 2 !important;
+}
+
+.awen-testimonios__play:hover {
+  transform: translate(-50%, -50%) scale(1.08) !important;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.50) !important;
+}
+
+.awen-testimonios__play--oculto {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%) scale(0.8) !important;
+}
+
+.awen-testimonios__play svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.awen-testimonios__barra-wrap {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 12px 12px 10px !important;
+  background: linear-gradient(transparent, rgba(0,0,0,0.35)) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 260ms ease !important;
+  z-index: 3 !important;
+}
+
+.awen-testimonios__barra-wrap--visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.awen-testimonios__barra {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.30) !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+.awen-testimonios__barra::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: #fcf3ed !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.30) !important;
+  cursor: pointer !important;
+}
+
+.awen-testimonios__barra::-moz-range-thumb {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: #fcf3ed !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.30) !important;
+  border: 0 !important;
+  cursor: pointer !important;
+}
+
+.awen-testimonios__flecha {
+  flex-shrink: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  padding: 0 !important;
+  background: rgba(252, 243, 237, 0.92) !important;
+  color: #6e4b35 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow:
+    4px 5px 12px rgba(60, 38, 22, 0.18),
+    -2px -3px 8px rgba(255, 250, 245, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+.awen-testimonios__flecha:hover {
+  background: #fff8f2 !important;
+  transform: translateY(-1px) !important;
+  box-shadow:
+    6px 8px 18px rgba(60, 38, 22, 0.22),
+    -3px -4px 10px rgba(255, 250, 245, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.awen-testimonios__flecha:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    inset 3px 4px 10px rgba(110, 75, 53, 0.20),
+    inset -2px -2px 6px rgba(255, 250, 245, 0.55) !important;
+}
+
+.awen-testimonios__flecha svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+@media (max-width: 749px) {
+  .awen-testimonios__flecha {
+    display: none !important;
+  }
+
+  .awen-testimonios__slider-zona {
+    gap: 0 !important;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initTestimonios(sec) {
+    if (!sec || sec._awenTestimoniosInit) return;
+    sec._awenTestimoniosInit = true;
+
+    var slider = sec.querySelector('.awen-testimonios__slider');
+    if (!slider) return;
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.awen-testimonios__slide'));
+    var autoplayActivo = true;
+    var autoplayTimer = null;
+    var velocidad = (parseInt(sec.getAttribute('data-autoplay-velocidad'), 10) || 4) * 1000;
+    var autoplay = sec.getAttribute('data-autoplay') === 'true';
+
+    if (slides.length > 1) {
+      slides.forEach(function (s) {
+        var clon = s.cloneNode(true);
+        clon.removeAttribute('data-shopify-editor-block');
+        slider.appendChild(clon);
+      });
+    }
+
+    var allSlides = slider.querySelectorAll('.awen-testimonios__slide');
+    var totalOriginal = slides.length;
+
+    function getSlideWidth() {
+      var s = allSlides[0];
+      return s ? s.offsetWidth + 16 : 280;
+    }
+
+    function resetInfinito() {
+      var sw = getSlideWidth();
+      var maxOriginal = sw * totalOriginal;
+      if (slider.scrollLeft >= maxOriginal) {
+        slider.scrollLeft = slider.scrollLeft - maxOriginal;
+      } else if (slider.scrollLeft <= 0 && totalOriginal > 1) {
+        slider.scrollLeft = maxOriginal;
+      }
+    }
+
+    slider.addEventListener('scrollend', resetInfinito);
+    slider.addEventListener('scroll', function () {
+      clearTimeout(slider._scrollDebounce);
+      slider._scrollDebounce = setTimeout(resetInfinito, 100);
+    });
+
+    function avanzar() {
+      if (!autoplayActivo) return;
+      slider.scrollBy({ left: getSlideWidth(), behavior: 'smooth' });
+    }
+
+    function iniciarAutoplay() {
+      clearInterval(autoplayTimer);
+      if (autoplay) {
+        autoplayActivo = true;
+        autoplayTimer = setInterval(avanzar, velocidad);
+      }
+    }
+
+    function detenerAutoplay() {
+      autoplayActivo = false;
+      clearInterval(autoplayTimer);
+    }
+
+    iniciarAutoplay();
+
+    function pausarTodosVideos(excepto) {
+      slider.querySelectorAll('.awen-testimonios__video').forEach(function (v) {
+        if (v !== excepto) {
+          v.pause();
+          v.muted = true;
+          var media = v.closest('.awen-testimonios__slide-media');
+          var btn = media.querySelector('.awen-testimonios__play');
+          var barra = media.querySelector('.awen-testimonios__barra-wrap');
+          var poster = media.querySelector('.awen-testimonios__poster');
+          if (btn) btn.classList.remove('awen-testimonios__play--oculto');
+          if (barra) barra.classList.remove('awen-testimonios__barra-wrap--visible');
+          if (poster) poster.style.display = '';
+        }
+      });
+    }
+
+    function bindPlay(btn) {
+      btn.addEventListener('click', function () {
+        var media = btn.closest('.awen-testimonios__slide-media');
+        var video = media.querySelector('.awen-testimonios__video');
+        var barra = media.querySelector('.awen-testimonios__barra-wrap');
+        var poster = media.querySelector('.awen-testimonios__poster');
+        if (!video) return;
+
+        if (video.paused) {
+          detenerAutoplay();
+          pausarTodosVideos(video);
+          video.muted = false;
+          video.play();
+          btn.classList.add('awen-testimonios__play--oculto');
+          if (barra) barra.classList.add('awen-testimonios__barra-wrap--visible');
+          if (poster) poster.style.display = 'none';
+        } else {
+          video.pause();
+          video.muted = true;
+          btn.classList.remove('awen-testimonios__play--oculto');
+          if (barra) barra.classList.remove('awen-testimonios__barra-wrap--visible');
+          iniciarAutoplay();
+        }
+      });
+    }
+
+    function bindVideo(v) {
+      var media = v.closest('.awen-testimonios__slide-media');
+      var btn = media.querySelector('.awen-testimonios__play');
+      var barra = media.querySelector('.awen-testimonios__barra');
+
+      v.addEventListener('click', function () {
+        if (!v.paused) {
+          v.pause();
+          v.muted = true;
+          if (btn) btn.classList.remove('awen-testimonios__play--oculto');
+          var barraWrap = media.querySelector('.awen-testimonios__barra-wrap');
+          if (barraWrap) barraWrap.classList.remove('awen-testimonios__barra-wrap--visible');
+          iniciarAutoplay();
+        }
+      });
+
+      v.addEventListener('timeupdate', function () {
+        if (!barra || !v.duration) return;
+        barra.value = (v.currentTime / v.duration) * 100;
+      });
+
+      if (barra) {
+        barra.addEventListener('input', function () {
+          if (!v.duration) return;
+          v.currentTime = (barra.value / 100) * v.duration;
+        });
+      }
+    }
+
+    slider.querySelectorAll('.awen-testimonios__play').forEach(bindPlay);
+    slider.querySelectorAll('.awen-testimonios__video').forEach(bindVideo);
+
+    sec.querySelectorAll('.awen-testimonios__flecha').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var scrollAmount = getSlideWidth();
+        slider.scrollBy({
+          left: btn.dataset.dir === 'next' ? scrollAmount : -scrollAmount,
+          behavior: 'smooth'
+        });
+      });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-testimonios');
+    Array.prototype.forEach.call(secciones, initTestimonios);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Testimonios",
+  "tag": "section",
+  "class": "awen-section awen-section--testimonios",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "⭐⭐⭐⭐⭐ 4.7  · +1,500 personas lo probaron"
+    },
+    {
+      "type": "checkbox",
+      "id": "tag_recuadro",
+      "label": "Tag con recuadro pill",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Ellos ya sintieron el cambio"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Autoplay del slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Activar autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_velocidad",
+      "label": "Velocidad del autoplay",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "seg",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo de la sección",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_card",
+      "label": "Fondo del slide",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Estilo"
+    },
+    {
+      "type": "range",
+      "id": "radio_slide",
+      "label": "Radio de borde",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonio",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video del testimonio"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Miniatura (opcional)",
+          "info": "Si no la subes, se muestra el primer frame del video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Testimonios",
+      "blocks": [
+        { "type": "testimonio" },
+        { "type": "testimonio" },
+        { "type": "testimonio" },
+        { "type": "testimonio" },
+        { "type": "testimonio" }
+      ]
+    }
+  ]
+}
+{% endschema %}

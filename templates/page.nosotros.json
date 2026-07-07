@@ -1,0 +1,135 @@
+{
+  "sections": {
+    "hero": {
+      "type": "awen-nosotros-hero",
+      "settings": {
+        "eyebrow": "AWEN — el flujo de inspiración que nace en la naturaleza",
+        "titulo": "Lo que la naturaleza susurra, nosotros lo destilamos.",
+        "subtitulo": "Gotas naturales que devuelven el equilibrio entre tu mente, tu cuerpo y tu espíritu.",
+        "scroll_texto": "Conoce nuestra historia ↓"
+      }
+    },
+    "manifiesto": {
+      "type": "awen-nosotros-manifiesto",
+      "blocks": {
+        "f1": { "type": "frase", "settings": { "texto": "Creemos que ya tienes todo lo necesario para sanar." } },
+        "f2": { "type": "frase", "settings": { "texto": "Que la calma no se compra: se recupera." } },
+        "f3": { "type": "frase", "settings": { "texto": "Que la naturaleza no es un recurso, es un regalo." } },
+        "f4": { "type": "frase", "settings": { "texto": "Y que cuidar tu mente también es cuidar tu espíritu." } },
+        "c1": { "type": "cierre", "settings": { "texto": "Por eso existe Awen." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "c1"],
+      "settings": {
+        "color_fondo": "#fcf3ed",
+        "color_texto": "#6e4b35",
+        "color_cierre": "#936047",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "pilares": {
+      "type": "awen-nosotros-pilares",
+      "blocks": {
+        "p1": { "type": "pilar", "settings": { "lucide_icono": "brain", "titulo": "Mente", "descripcion": "Claridad para pensar, foco para crear, calma para descansar de tus propios pensamientos." } },
+        "p2": { "type": "pilar", "settings": { "lucide_icono": "heart", "titulo": "Cuerpo", "descripcion": "Energía que no se apaga, descanso que repara y un equilibrio que se siente desde adentro." } },
+        "p3": { "type": "pilar", "settings": { "lucide_icono": "sparkles", "titulo": "Espíritu", "descripcion": "Presencia, paz y la certeza de estar conectado con algo más grande que tú." } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {
+        "tag": "BIENESTAR INTEGRAL",
+        "titulo": "Mente, cuerpo y espíritu en equilibrio",
+        "color_fondo": "#f4e8e1",
+        "color_titulo": "#6e4b35",
+        "color_card": "#fcf3ed",
+        "color_card_titulo": "#6e4b35",
+        "color_card_texto": "#936047",
+        "color_icono": "#6e4b35",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fundador": {
+      "type": "awen-fundador",
+      "blocks": {
+        "m1": { "type": "momento", "settings": { "texto": "Desde niño sentí un deseo profundo: ayudar a otros a experimentar el amor de Dios." } },
+        "m2": { "type": "momento", "settings": { "texto": "Ese llamado me llevó cinco años camino al sacerdocio. Con el tiempo entendí que mi misión era otra, igual de sagrada." } },
+        "m3": { "type": "momento", "settings": { "texto": "Comprendí que la salud mental y emocional son pilares de la vida espiritual. Y de esa convicción nació Awen." } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": {
+        "eyebrow": "QUIÉN HAY DETRÁS",
+        "nombre": "Alejo López",
+        "rol": "Fundador de Awen Botic",
+        "cita": "\"Dame un buen ser humano, y te daré un buen creyente.\"",
+        "cita_firma": "— Alejo López"
+      }
+    },
+    "origen": {
+      "type": "awen-nosotros-origen",
+      "settings": {
+        "eyebrow": "NUESTRO ORIGEN",
+        "titulo": "Desde el principio, la tierra guardó la cura.",
+        "texto": "Creemos que en cada planta late el aliento del Creador: su provisión perfecta, su cuidado constante, su poder para restaurar. Awen nace para devolverte ese regalo en su forma más pura, en una gota.",
+        "posicion_imagen": "izquierda",
+        "radio_imagen": 16,
+        "color_fondo": "#fcf3ed",
+        "color_eyebrow": "#c1a285",
+        "color_titulo": "#6e4b35",
+        "color_texto": "#936047",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "diferenciadores": {
+      "type": "awen-diferenciadores",
+      "blocks": {
+        "d1": { "type": "diferenciador", "settings": { "lucide_icono": "leaf", "titulo_item": "100% Natural", "descripcion": "Extractos esenciales, sin química de relleno." } },
+        "d2": { "type": "diferenciador", "settings": { "lucide_icono": "map-pin", "titulo_item": "Hecho en Colombia", "descripcion": "Producido con cuidado en nuestra tierra." } },
+        "d3": { "type": "diferenciador", "settings": { "lucide_icono": "droplets", "titulo_item": "En gotas", "descripcion": "Concentración pura, fácil de incorporar a tu día." } },
+        "d4": { "type": "diferenciador", "settings": { "lucide_icono": "users", "titulo_item": "+5.000 familias", "descripcion": "Personas que ya recuperaron su equilibrio." } }
+      },
+      "block_order": ["d1", "d2", "d3", "d4"],
+      "settings": {
+        "tag": "CÓMO LO HACEMOS",
+        "titulo": "Lo que nos hace diferentes",
+        "color_fondo": "#fcf3ed",
+        "color_card": "#f4e8e1",
+        "color_titulo": "#6e4b35",
+        "color_icono": "#6e4b35",
+        "color_item_titulo": "#6e4b35",
+        "color_item_texto": "#936047",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "social": {
+      "type": "awen-nosotros-social",
+      "blocks": {
+        "c1": { "type": "contador", "settings": { "prefijo": "+", "numero": "5000", "label": "ventas realizadas" } },
+        "c2": { "type": "contador", "settings": { "prefijo": "+", "numero": "200", "label": "testimonios reales" } },
+        "c3": { "type": "contador", "settings": { "numero": "100", "sufijo": "%", "label": "natural" } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "testimonio_texto": "\"Llevaba meses durmiendo mal y con la mente acelerada. Awen me devolvió la calma que no sabía cómo recuperar.\"",
+        "testimonio_autor": "— Carolina M.",
+        "color_fondo": "#f4e8e1",
+        "color_numero": "#6e4b35",
+        "color_label": "#936047",
+        "color_cita": "#6e4b35",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "cta": {
+      "type": "awen-nosotros-cta",
+      "settings": {
+        "titulo": "Tu ritual empieza con una gota.",
+        "subtexto": "Encuentra el equilibrio que la naturaleza ya tenía guardado para ti.",
+        "boton_texto": "Ver productos",
+        "boton2_texto": "Hablar con nosotros"
+      }
+    }
+  },
+  "order": ["hero", "manifiesto", "pilares", "fundador", "origen", "diferenciadores", "social", "cta"]
+}

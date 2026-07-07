@@ -1,0 +1,286 @@
+{%- liquid
+  assign s = section.settings
+
+  case s.alineacion
+    when 'centro'
+      assign justify = 'center'
+    when 'derecha'
+      assign justify = 'flex-end'
+    else
+      assign justify = 'flex-start'
+  endcase
+
+  case s.alineacion_mobile
+    when 'centro'
+      assign justify_mobile = 'center'
+    when 'derecha'
+      assign justify_mobile = 'flex-end'
+    else
+      assign justify_mobile = 'flex-start'
+  endcase
+
+  case s.ancho
+    when 'custom'
+      assign ancho_val = s.ancho_custom | append: '%'
+    when 'fill'
+      assign ancho_val = '100%'
+    else
+      assign ancho_val = 'auto'
+  endcase
+
+  case s.ancho_mobile
+    when 'custom'
+      assign ancho_mobile_val = s.ancho_custom_mobile | append: '%'
+    when 'fill'
+      assign ancho_mobile_val = '100%'
+    else
+      assign ancho_mobile_val = 'auto'
+  endcase
+-%}
+
+<div class="awen-imagen-producto awen-imagen-producto--{{ section.id }}">
+  {%- if s.imagen -%}
+    {%- if s.enlace != blank -%}
+      <a href="{{ s.enlace }}" class="awen-imagen-producto__enlace">
+    {%- endif -%}
+
+    {{
+      s.imagen
+      | image_url: width: 1600
+      | image_tag:
+        class: 'awen-imagen-producto__img',
+        widths: '240, 400, 600, 800, 1000, 1200, 1600',
+        sizes: 'auto'
+    }}
+
+    {%- if s.enlace != blank -%}
+      </a>
+    {%- endif -%}
+  {%- else -%}
+    <div class="awen-imagen-producto__placeholder">
+      {{ 'detailed-apparel-1' | placeholder_svg_tag }}
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  .awen-imagen-producto--{{ section.id }} {
+    --awen-img-justify: {{ justify }};
+    --awen-img-justify-mobile: {{ justify_mobile }};
+    --awen-img-w: {{ ancho_val }};
+    --awen-img-w-mobile: {{ ancho_mobile_val }};
+    --awen-img-radio: {{ s.radio_borde }}px;
+    --awen-img-pt: {{ s.padding_top }}px;
+    --awen-img-pb: {{ s.padding_bottom }}px;
+    --awen-img-pl: {{ s.padding_izquierda }}px;
+    --awen-img-pr: {{ s.padding_derecha }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-imagen-producto {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  justify-content: var(--awen-img-justify-mobile, flex-start) !important;
+  padding-top: var(--awen-img-pt, 0px) !important;
+  padding-bottom: var(--awen-img-pb, 0px) !important;
+  padding-left: var(--awen-img-pl, 0px) !important;
+  padding-right: var(--awen-img-pr, 0px) !important;
+}
+
+.awen-imagen-producto__enlace {
+  display: block !important;
+  flex: 0 0 var(--awen-img-w-mobile, 100%) !important;
+  max-width: var(--awen-img-w-mobile, 100%) !important;
+}
+
+.awen-imagen-producto__img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: var(--awen-img-radio, 0px) !important;
+  object-fit: cover !important;
+}
+
+.awen-imagen-producto__placeholder {
+  flex: 0 0 var(--awen-img-w-mobile, 100%) !important;
+  max-width: var(--awen-img-w-mobile, 100%) !important;
+  aspect-ratio: 1 !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  border-radius: var(--awen-img-radio, 0px) !important;
+  overflow: hidden !important;
+}
+
+.awen-imagen-producto > .awen-imagen-producto__img {
+  flex: 0 0 var(--awen-img-w-mobile, 100%) !important;
+  max-width: var(--awen-img-w-mobile, 100%) !important;
+}
+
+@media (min-width: 750px) {
+  .awen-imagen-producto {
+    justify-content: var(--awen-img-justify, flex-start) !important;
+  }
+
+  .awen-imagen-producto__enlace,
+  .awen-imagen-producto__placeholder,
+  .awen-imagen-producto > .awen-imagen-producto__img {
+    flex: 0 0 var(--awen-img-w, 100%) !important;
+    max-width: var(--awen-img-w, 100%) !important;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Imagen producto",
+  "tag": "section",
+  "class": "awen-section awen-section--imagen-producto",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "url",
+      "id": "enlace",
+      "label": "Enlace (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Tamaño"
+    },
+    {
+      "type": "select",
+      "id": "ancho",
+      "label": "Ancho — escritorio",
+      "options": [
+        { "value": "fill", "label": "Completo" },
+        { "value": "auto", "label": "Automático" },
+        { "value": "custom", "label": "Personalizado" }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "ancho_custom",
+      "label": "Ancho personalizado — escritorio",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 80,
+      "visible_if": "{{ section.settings.ancho == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "ancho_mobile",
+      "label": "Ancho — móvil",
+      "options": [
+        { "value": "fill", "label": "Completo" },
+        { "value": "auto", "label": "Automático" },
+        { "value": "custom", "label": "Personalizado" }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "ancho_custom_mobile",
+      "label": "Ancho personalizado — móvil",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.ancho_mobile == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "radio_borde",
+      "label": "Radio de borde",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Alineación"
+    },
+    {
+      "type": "select",
+      "id": "alineacion",
+      "label": "Alineación — escritorio",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "centro"
+    },
+    {
+      "type": "select",
+      "id": "alineacion_mobile",
+      "label": "Alineación — móvil",
+      "options": [
+        { "value": "izquierda", "label": "Izquierda" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "derecha", "label": "Derecha" }
+      ],
+      "default": "centro"
+    },
+    {
+      "type": "header",
+      "content": "Márgenes"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_izquierda",
+      "label": "Margen izquierdo",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_derecha",
+      "label": "Margen derecho",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Imagen producto"
+    }
+  ]
+}
+{% endschema %}

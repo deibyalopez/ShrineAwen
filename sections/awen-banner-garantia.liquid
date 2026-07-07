@@ -1,0 +1,280 @@
+{%- assign s = section.settings -%}
+
+<div class="awen-banner-garantia awen-banner-garantia--{{ section.id }}">
+  <div class="awen-banner-garantia__card">
+    {% if s.lucide_icono != blank %}
+      <div class="awen-banner-garantia__icono-circulo">
+        <span class="awen-banner-garantia__icono" aria-hidden="true">
+          <img
+            src="https://unpkg.com/lucide-static@latest/icons/{{ s.lucide_icono }}.svg"
+            alt=""
+            loading="lazy"
+            class="awen-banner-garantia__icono-img"
+            width="28"
+            height="28"
+          >
+        </span>
+      </div>
+    {% endif %}
+    <div class="awen-banner-garantia__textos">
+      {% if s.titulo != blank %}
+        <span class="awen-banner-garantia__titulo">{{ s.titulo }}</span>
+      {% endif %}
+      {% if s.descripcion != blank %}
+        <p class="awen-banner-garantia__descripcion">{{ s.descripcion }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .awen-banner-garantia--{{ section.id }} {
+    --_gar-fondo: {{ s.color_fondo }};
+    --_gar-borde: {{ s.color_borde }};
+    --_gar-titulo: {{ s.color_titulo }};
+    --_gar-texto: {{ s.color_texto }};
+    --_gar-icono: {{ s.color_icono }};
+    --_gar-negrita: {{ s.color_negrita }};
+    --_gar-radio: {{ s.radio_borde }}px;
+    --_gar-pt: {{ s.padding_top }}px;
+    --_gar-pb: {{ s.padding_bottom }}px;
+  }
+
+  .awen-banner-garantia--{{ section.id }} .awen-banner-garantia__icono-svg {
+    stroke: {{ s.color_icono }} !important;
+  }
+</style>
+
+{% stylesheet %}
+.awen-banner-garantia {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding-top: var(--_gar-pt, 10px) !important;
+  padding-bottom: var(--_gar-pb, 10px) !important;
+}
+
+.awen-banner-garantia__card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  width: 100% !important;
+  padding: 20px 24px !important;
+  border-radius: var(--_gar-radio, 16px) !important;
+  background: var(--_gar-fondo, #f4e8e1) !important;
+  border: 1px solid var(--_gar-borde, rgba(193, 162, 133, 0.25)) !important;
+  box-shadow:
+    5px 6px 14px rgba(110, 75, 53, 0.08),
+    -4px -4px 10px rgba(255, 250, 245, 0.70) !important;
+}
+
+.awen-banner-garantia__icono-circulo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50% !important;
+  background: var(--_gar-fondo, #f4e8e1) !important;
+  box-shadow:
+    inset 3px 3px 6px rgba(110, 75, 53, 0.12),
+    inset -3px -3px 6px rgba(255, 250, 245, 0.80),
+    2px 2px 5px rgba(110, 75, 53, 0.06),
+    -2px -2px 4px rgba(255, 250, 245, 0.50) !important;
+}
+
+.awen-banner-garantia__icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.awen-banner-garantia__icono-svg {
+  width: 26px !important;
+  height: 26px !important;
+  fill: none !important;
+  stroke: var(--_gar-icono, #6e4b35) !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-banner-garantia__textos {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+
+.awen-banner-garantia__titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--_gar-titulo, #6e4b35) !important;
+  line-height: 1.25 !important;
+}
+
+.awen-banner-garantia__descripcion {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_gar-texto, #936047) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.awen-banner-garantia__descripcion b,
+.awen-banner-garantia__descripcion strong {
+  font-weight: 600 !important;
+  color: var(--_gar-negrita, #6e4b35) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initBannerGarantia(sec) {
+    if (!sec || sec._awenBgInit) return;
+    sec._awenBgInit = true;
+    var img = sec.querySelector('.awen-banner-garantia__icono-img');
+    if (!img) return;
+    fetch(img.src)
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var d = document.createElement('div');
+        d.innerHTML = t.trim();
+        var svg = d.querySelector('svg');
+        if (!svg) return;
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        svg.classList.add('awen-banner-garantia__icono-svg');
+        img.parentNode.replaceChild(svg, img);
+      });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-banner-garantia');
+    Array.prototype.forEach.call(secciones, initBannerGarantia);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Banner garantía",
+  "tag": "section",
+  "class": "awen-section awen-section--banner-garantia",
+  "settings": [
+    {
+      "type": "text",
+      "id": "lucide_icono",
+      "label": "Ícono Lucide",
+      "default": "shield-check",
+      "info": "Nombre del ícono de lucide.dev. Ej: shield-check, badge-check, circle-check-big, lock"
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Garantía de 30 días"
+    },
+    {
+      "type": "textarea",
+      "id": "descripcion",
+      "label": "Descripción",
+      "default": "Pruébalo un mes. <b>Si no sientes ningún cambio, te devolvemos tu plata completa.</b> Así de sencillo."
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_borde",
+      "label": "Borde",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Ícono",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_negrita",
+      "label": "Texto en negrita",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "header",
+      "content": "Estilo"
+    },
+    {
+      "type": "range",
+      "id": "radio_borde",
+      "label": "Radio de borde",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Banner garantía"
+    }
+  ]
+}
+{% endschema %}

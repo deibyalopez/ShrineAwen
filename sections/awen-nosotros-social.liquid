@@ -1,0 +1,337 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-nosotros-social awen-nosotros-social--{{ section.id }}">
+  <div class="awen-nosotros-social__contenedor">
+
+    <div class="awen-nosotros-social__contadores">
+      {% for block in section.blocks %}
+        {% if block.type == 'contador' %}
+          <div class="awen-nosotros-social__contador awen-scroll-reveal__item" {{ block.shopify_attributes }}>
+            <span class="awen-nosotros-social__numero" data-target="{{ block.settings.numero }}" data-prefijo="{{ block.settings.prefijo }}" data-sufijo="{{ block.settings.sufijo }}">{{ block.settings.prefijo }}0{{ block.settings.sufijo }}</span>
+            <span class="awen-nosotros-social__label">{{ block.settings.label }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if s.testimonio_texto != blank %}
+      <div class="awen-nosotros-social__testimonio awen-scroll-reveal__item">
+        <blockquote class="awen-nosotros-social__cita">
+          <p class="awen-nosotros-social__cita-texto">{{ s.testimonio_texto }}</p>
+          {% if s.testimonio_autor != blank %}
+            <footer class="awen-nosotros-social__cita-autor">{{ s.testimonio_autor }}</footer>
+          {% endif %}
+        </blockquote>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .awen-nosotros-social--{{ section.id }} {
+    --_soc-bg: {{ s.color_fondo }};
+    --_soc-num: {{ s.color_numero }};
+    --_soc-label: {{ s.color_label }};
+    --_soc-cita: {{ s.color_cita }};
+    --_soc-pt: {{ s.padding_top }}px;
+    --_soc-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-nosotros-social {
+  width: 100% !important;
+  background: var(--_soc-bg, #f4e8e1) !important;
+  padding-top: var(--_soc-pt, 80px) !important;
+  padding-bottom: var(--_soc-pb, 80px) !important;
+}
+
+.awen-nosotros-social__contenedor {
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 48px !important;
+}
+
+.awen-nosotros-social__contadores {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 40px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 750px) {
+  .awen-nosotros-social__contadores {
+    gap: 64px !important;
+  }
+}
+
+.awen-nosotros-social__contador {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-width: 100px !important;
+}
+
+.awen-nosotros-social__numero {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(36px, 6vw, 56px) !important;
+  font-weight: 700 !important;
+  color: var(--_soc-num, #6e4b35) !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
+}
+
+.awen-nosotros-social__label {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_soc-label, #936047) !important;
+  line-height: 1.4 !important;
+}
+
+.awen-nosotros-social__testimonio {
+  max-width: 640px !important;
+  text-align: center !important;
+}
+
+.awen-nosotros-social__cita {
+  margin: 0 !important;
+  padding: 28px 32px !important;
+  border-radius: 16px !important;
+  background: var(--awen-main-bg, #fcf3ed) !important;
+  border: none !important;
+  box-shadow:
+    4px 5px 12px rgba(110, 75, 53, 0.06),
+    -3px -4px 10px rgba(255, 250, 245, 0.60) !important;
+}
+
+.awen-nosotros-social__cita-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: clamp(16px, 2vw, 19px) !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  color: var(--_soc-cita, #6e4b35) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.awen-nosotros-social__cita-autor {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--awen-warm-neutral, #c1a285) !important;
+  margin-top: 14px !important;
+  display: block !important;
+}
+
+.awen-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initSocial(sec) {
+    if (!sec || sec._awenSocialInit) return;
+    sec._awenSocialInit = true;
+
+    var numeros = sec.querySelectorAll('.awen-nosotros-social__numero');
+    var contados = false;
+
+    function animar() {
+      if (contados) return;
+      contados = true;
+      numeros.forEach(function (el) {
+        var target = parseFloat(el.dataset.target) || 0;
+        var prefijo = el.dataset.prefijo || '';
+        var sufijo = el.dataset.sufijo || '';
+        var esDecimal = target % 1 !== 0;
+        var duracion = 2000;
+        var inicio = performance.now();
+
+        function paso(ahora) {
+          var progreso = Math.min((ahora - inicio) / duracion, 1);
+          var ease = 1 - Math.pow(1 - progreso, 3);
+          var valor = target * ease;
+          el.textContent = prefijo + (esDecimal ? valor.toFixed(0) : Math.floor(valor).toLocaleString('es-CO')) + sufijo;
+          if (progreso < 1) requestAnimationFrame(paso);
+          else el.textContent = prefijo + (esDecimal ? target.toFixed(0) : target.toLocaleString('es-CO')) + sufijo;
+        }
+        requestAnimationFrame(paso);
+      });
+    }
+
+    var contadores = sec.querySelector('.awen-nosotros-social__contadores');
+    if (contadores) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) animar();
+        });
+      }, { threshold: 0.3 });
+      observer.observe(contadores);
+    }
+
+    var items = sec.querySelectorAll('.awen-scroll-reveal__item');
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('awen-visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function (el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 500ms ease, transform 500ms ease';
+      revealObs.observe(el);
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-nosotros-social');
+    Array.prototype.forEach.call(secciones, initSocial);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Prueba social",
+  "tag": "section",
+  "class": "awen-section awen-section--nosotros-social",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Testimonio destacado"
+    },
+    {
+      "type": "textarea",
+      "id": "testimonio_texto",
+      "label": "Texto del testimonio",
+      "default": "\"Llevaba meses durmiendo mal y con la mente acelerada. Awen me devolvió la calma que no sabía cómo recuperar.\""
+    },
+    {
+      "type": "text",
+      "id": "testimonio_autor",
+      "label": "Autor",
+      "default": "— Carolina M."
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_numero",
+      "label": "Números",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_label",
+      "label": "Etiquetas",
+      "default": "#936047"
+    },
+    {
+      "type": "color",
+      "id": "color_cita",
+      "label": "Cita",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 148,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contador",
+      "name": "Contador",
+      "settings": [
+        {
+          "type": "text",
+          "id": "prefijo",
+          "label": "Prefijo",
+          "default": "+",
+          "info": "Ej: +, $, nada"
+        },
+        {
+          "type": "text",
+          "id": "numero",
+          "label": "Número",
+          "default": "5000",
+          "info": "El número al que contará la animación"
+        },
+        {
+          "type": "text",
+          "id": "sufijo",
+          "label": "Sufijo",
+          "info": "Ej: %, K, nada"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etiqueta",
+          "default": "ventas realizadas"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Prueba social",
+      "blocks": [
+        { "type": "contador", "settings": { "prefijo": "+", "numero": "5000", "label": "ventas realizadas" } },
+        { "type": "contador", "settings": { "prefijo": "+", "numero": "200", "label": "testimonios reales" } },
+        { "type": "contador", "settings": { "numero": "100", "sufijo": "%", "label": "natural" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

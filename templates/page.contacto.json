@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "hero": {
+      "type": "awen-contacto-hero",
+      "settings": {
+        "eyebrow": "ESTAMOS PARA TI",
+        "titulo": "Hablemos. Tu bienestar merece respuesta.",
+        "apoyo": "¿Tienes una duda, un pedido en camino o quieres contarnos tu experiencia? Estás a un mensaje de nosotros.",
+        "color_fondo": "#f4e8e1",
+        "color_titulo": "#6e4b35",
+        "color_texto": "#936047",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "canales": {
+      "type": "awen-contacto-canales",
+      "settings": {
+        "wa_titulo": "Escríbenos por WhatsApp",
+        "wa_apoyo": "Respondemos rápido, de persona a persona.",
+        "wa_boton": "Abrir WhatsApp",
+        "email": "awenbotic@gmail.com",
+        "horario": "Atendemos de lunes a sábado, 9 a.m. – 6 p.m.",
+        "color_fondo": "#fcf3ed",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "formulario": {
+      "type": "awen-contacto-form",
+      "settings": {
+        "titulo": "¿Prefieres dejarnos un mensaje?",
+        "apoyo": "Cuéntanos y te respondemos a tu correo lo antes posible.",
+        "label_nombre": "Nombre",
+        "label_email": "Correo electrónico",
+        "label_telefono": "Número de teléfono",
+        "label_mensaje": "Mensaje",
+        "boton_texto": "Enviar mensaje",
+        "mensaje_exito": "¡Gracias! Hemos recibido tu mensaje y te responderemos muy pronto. 🌿",
+        "color_fondo": "#f4e8e1",
+        "color_titulo": "#6e4b35",
+        "color_texto": "#936047",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "awen-faq",
+      "blocks": {
+        "q1": { "type": "pregunta", "settings": { "pregunta": "¿Cuánto tarda en llegar mi pedido?", "respuesta": "Los pedidos se entregan entre 1 y 3 días hábiles dentro de Colombia, dependiendo de tu ciudad." } },
+        "q2": { "type": "pregunta", "settings": { "pregunta": "¿Puedo pagar contraentrega?", "respuesta": "Sí, ofrecemos pago contraentrega en todo el país además de pagos en línea." } },
+        "q3": { "type": "pregunta", "settings": { "pregunta": "¿Cómo puedo hacer seguimiento a mi pedido?", "respuesta": "Te enviaremos un enlace de rastreo por WhatsApp o correo apenas tu pedido sea despachado." } }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "tag": "PREGUNTAS FRECUENTES",
+        "titulo": "¿Tienes dudas sobre tu pedido?",
+        "color_fondo": "#fcf3ed",
+        "color_tag": "#6e4b35",
+        "color_titulo": "#6e4b35",
+        "color_subtitulo": "#936047",
+        "color_pregunta": "#6e4b35",
+        "color_pregunta_hover": "#936047",
+        "color_respuesta": "#7a6555",
+        "color_linea": "#e8d6ca",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "cierre": {
+      "type": "awen-contacto-cierre",
+      "blocks": {
+        "s1": { "type": "sello", "settings": { "lucide_icono": "leaf", "texto": "100% Natural" } },
+        "s2": { "type": "sello", "settings": { "lucide_icono": "map-pin", "texto": "Hecho en Colombia" } },
+        "s3": { "type": "sello", "settings": { "lucide_icono": "smile", "texto": "+5 mil ventas" } },
+        "s4": { "type": "sello", "settings": { "lucide_icono": "message-circle", "texto": "+200 testimonios" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": {
+        "cierre": "Gracias por confiar en Awen. Tu equilibrio es nuestra razón de ser.",
+        "boton_texto": "Volver a la tienda",
+        "boton_url": "/collections/todos-los-productos",
+        "color_fondo": "#fcf3ed",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": ["hero", "canales", "formulario", "faq", "cierre"]
+}

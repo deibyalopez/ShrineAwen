@@ -1,0 +1,282 @@
+{%- liquid
+  assign s = section.settings
+  assign velocidad = s.velocidad | default: 30
+-%}
+
+{%- unless s.visible == false -%}
+<div
+  class="awen-banner__seccion"
+  id="awen-banner-{{ section.id }}"
+  style="
+    --awen-banner-bg: {{ s.color_fondo }};
+    --awen-banner-texto: {{ s.color_texto }};
+    --awen-banner-separador: {{ s.color_separador }};
+    --awen-banner-velocidad: {{ velocidad }}s;
+    --awen-banner-padding-v: {{ s.padding_vertical }}px;
+    --awen-banner-fs: {{ s.tamano_texto }}px;
+  ">
+  <div class="awen-banner__pista" aria-hidden="true">
+    <div class="awen-banner__carril">
+      {%- for block in section.blocks -%}
+        <span class="awen-banner__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.lucide_icono != blank -%}
+            <img
+              src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+              onerror="this.src='{{ 'icon-' | append: block.settings.lucide_icono | append: '.svg' | asset_url }}';"
+              alt=""
+              class="awen-banner__lucide-img"
+              width="14"
+              height="14"
+              loading="eager"
+            >
+          {%- elsif block.settings.icono != blank -%}
+            <span class="awen-banner__icono">{{ block.settings.icono }}</span>
+          {%- endif -%}
+          <span class="awen-banner__texto">{{ block.settings.texto | escape }}</span>
+        </span>
+        <span class="awen-banner__separador" aria-hidden="true">{{ s.separador }}</span>
+      {%- endfor -%}
+    </div>
+    <div class="awen-banner__carril" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        <span class="awen-banner__item">
+          {%- if block.settings.lucide_icono != blank -%}
+            <img
+              src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+              onerror="this.src='{{ 'icon-' | append: block.settings.lucide_icono | append: '.svg' | asset_url }}';"
+              alt=""
+              class="awen-banner__lucide-img"
+              width="14"
+              height="14"
+              loading="eager"
+            >
+          {%- elsif block.settings.icono != blank -%}
+            <span class="awen-banner__icono">{{ block.settings.icono }}</span>
+          {%- endif -%}
+          <span class="awen-banner__texto">{{ block.settings.texto | escape }}</span>
+        </span>
+        <span class="awen-banner__separador" aria-hidden="true">{{ s.separador }}</span>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endunless -%}
+
+{% stylesheet %}
+.awen-banner__seccion {
+  width: 100% !important;
+  background-color: var(--awen-banner-bg, #6e4b35) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.awen-banner__pista {
+  display: flex !important;
+  width: max-content !important;
+  animation: awen-banner-deslizar var(--awen-banner-velocidad, 30s) linear infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awen-banner__pista {
+    animation: none !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+.awen-banner__seccion:hover .awen-banner__pista {
+  animation-play-state: paused !important;
+}
+
+@keyframes awen-banner-deslizar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.awen-banner__carril {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  padding-block: var(--awen-banner-padding-v, 10px) !important;
+}
+
+.awen-banner__item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  color: var(--awen-banner-texto, #fcf3ed) !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: var(--awen-banner-fs, 13px) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  padding-inline: 16px !important;
+}
+
+.awen-banner__icono {
+  font-size: calc(var(--awen-banner-fs, 13px) + 1px) !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.awen-banner__texto {
+  line-height: 1 !important;
+}
+
+.awen-banner__separador {
+  color: var(--awen-banner-separador, rgba(252, 243, 237, 0.35)) !important;
+  font-size: var(--awen-banner-fs, 13px) !important;
+  flex-shrink: 0 !important;
+  user-select: none !important;
+}
+
+.awen-banner__lucide-img {
+  display: inline-block !important;
+  width: var(--awen-banner-fs, 13px) !important;
+  height: var(--awen-banner-fs, 13px) !important;
+  flex-shrink: 0 !important;
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%) !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Banner anuncio",
+  "tag": "div",
+  "class": "awen-section awen-section--banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Apariencia"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Color de fondo",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Color del texto",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_separador",
+      "label": "Color del separador",
+      "default": "#c1a285"
+    },
+    {
+      "type": "range",
+      "id": "tamano_texto",
+      "label": "Tamaño del texto",
+      "unit": "px",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Padding vertical",
+      "unit": "px",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Animación"
+    },
+    {
+      "type": "range",
+      "id": "velocidad",
+      "label": "Velocidad del desplazamiento",
+      "info": "Número menor = más rápido",
+      "unit": "s",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Separador"
+    },
+    {
+      "type": "text",
+      "id": "separador",
+      "label": "Carácter separador",
+      "default": "·"
+    },
+    {
+      "type": "header",
+      "content": "Visibilidad"
+    },
+    {
+      "type": "checkbox",
+      "id": "visible",
+      "label": "Mostrar banner",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mensaje",
+      "name": "Mensaje",
+      "settings": [
+        {
+          "type": "text",
+          "id": "lucide_icono",
+          "label": "Ícono Lucide",
+          "info": "Ej: truck, gift, tag, leaf, star, colombia. Si se llena, reemplaza el emoji."
+        },
+        {
+          "type": "text",
+          "id": "icono",
+          "label": "Emoji (alternativo)",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto del mensaje",
+          "default": "Envío gratis en pedidos mayores a $800"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Banner anuncio",
+      "blocks": [
+        {
+          "type": "mensaje",
+          "settings": {
+            "lucide_icono": "truck",
+            "texto": "Envío gratis en pedidos mayores a $800"
+          }
+        },
+        {
+          "type": "mensaje",
+          "settings": {
+            "lucide_icono": "leaf",
+            "texto": "Fórmulas respaldadas por ciencia funcional"
+          }
+        },
+        {
+          "type": "mensaje",
+          "settings": {
+            "lucide_icono": "sparkles",
+            "texto": "Ingredientes premium · sin rellenos"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

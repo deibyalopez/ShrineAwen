@@ -1,0 +1,593 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-beneficios awen-beneficios--{{ section.id }}{% if s.posicion_imagen == 'izquierda' %} awen-beneficios--img-izquierda{% endif %}{% if s.posicion_imagen_mobile == 'primero' %} awen-beneficios--img-primero-mobile{% endif %}">
+  <div class="awen-beneficios__contenedor">
+
+    <div class="awen-beneficios__izquierda">
+      {% if s.tag != blank %}
+        <span class="awen-beneficios__tag">{{ s.tag }}</span>
+      {% endif %}
+
+      {% if s.titulo != blank %}
+        <h2 class="awen-beneficios__titulo">{{ s.titulo }}</h2>
+      {% endif %}
+
+      {% if s.subtitulo != blank %}
+        <p class="awen-beneficios__subtitulo">{{ s.subtitulo }}</p>
+      {% endif %}
+
+      <div class="awen-beneficios__lista">
+        {% for block in section.blocks %}
+          <div class="awen-beneficios__item awen-beneficios__item--{{ block.id }}" {{ block.shopify_attributes }}>
+            {% if block.settings.icono_tipo == 'imagen' and block.settings.icono_imagen != blank %}
+              <div class="awen-beneficios__icono-circulo">
+                <img
+                  src="{{ block.settings.icono_imagen | image_url: width: 48 }}"
+                  alt=""
+                  loading="lazy"
+                  class="awen-beneficios__icono-custom"
+                >
+              </div>
+            {% elsif block.settings.lucide_icono != blank %}
+              <div class="awen-beneficios__icono-circulo">
+                <img
+                  src="https://unpkg.com/lucide-static@latest/icons/{{ block.settings.lucide_icono }}.svg"
+                  alt=""
+                  loading="lazy"
+                  class="awen-beneficios__icono-img"
+                >
+              </div>
+            {% endif %}
+            <div class="awen-beneficios__item-textos">
+              {% if block.settings.titulo_item != blank %}
+                <h3 class="awen-beneficios__item-titulo">{{ block.settings.titulo_item }}</h3>
+              {% endif %}
+              {% if block.settings.descripcion != blank %}
+                <p class="awen-beneficios__item-texto">{{ block.settings.descripcion }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="awen-beneficios__derecha">
+      {% if s.imagen %}
+        {{
+          s.imagen
+          | image_url: width: 1200
+          | image_tag:
+            class: 'awen-beneficios__imagen',
+            widths: '400, 600, 800, 1000, 1200',
+            sizes: '(min-width: 750px) 45vw, 100vw'
+        }}
+      {% else %}
+        <div class="awen-beneficios__placeholder">
+          {{ 'detailed-apparel-1' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-beneficios--{{ section.id }} {
+    --_ben-bg: {{ s.color_fondo }};
+    --_ben-tag: {{ s.color_tag }};
+    --_ben-titulo: {{ s.color_titulo }};
+    --_ben-subtitulo: {{ s.color_subtitulo }};
+    --_ben-icono: {{ s.color_icono }};
+    --_ben-icono-bg: {{ s.color_icono_fondo }};
+    --_ben-item-titulo: {{ s.color_item_titulo }};
+    --_ben-item-texto: {{ s.color_item_texto }};
+    --_ben-radio-img: {{ s.radio_imagen }}px;
+    --_ben-gap: {{ s.separacion_beneficios }}px;
+    --_ben-linea: {{ s.color_linea }};
+    --_ben-pt: {{ s.padding_top }}px;
+    --_ben-pb: {{ s.padding_bottom }}px;
+  }
+
+  .awen-beneficios--{{ section.id }} .awen-beneficios__icono-svg {
+    stroke: {{ s.color_icono }} !important;
+  }
+</style>
+
+{% stylesheet %}
+.awen-beneficios {
+  width: 100% !important;
+  background: var(--_ben-bg, #fcf3ed) !important;
+  padding-top: var(--_ben-pt, 64px) !important;
+  padding-bottom: var(--_ben-pb, 64px) !important;
+}
+
+.awen-beneficios__contenedor {
+  max-width: 1300px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 40px !important;
+}
+
+@media (min-width: 750px) {
+  .awen-beneficios__contenedor {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 48px !important;
+  }
+
+  .awen-beneficios--img-izquierda .awen-beneficios__contenedor {
+    flex-direction: row-reverse !important;
+  }
+}
+
+@media (max-width: 749px) {
+  .awen-beneficios--img-primero-mobile .awen-beneficios__derecha {
+    order: -1 !important;
+  }
+}
+
+@media (min-width: 990px) {
+  .awen-beneficios__contenedor {
+    gap: 64px !important;
+  }
+}
+
+.awen-beneficios__izquierda {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.awen-beneficios__derecha {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 750px) {
+  .awen-beneficios__derecha {
+    width: 42% !important;
+    max-width: 420px !important;
+  }
+}
+
+.awen-beneficios__imagen {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  object-fit: cover !important;
+  border-radius: var(--_ben-radio-img, 16px) !important;
+  box-shadow:
+    6px 8px 20px rgba(110, 75, 53, 0.10),
+    -4px -6px 14px rgba(255, 250, 245, 0.70) !important;
+}
+
+.awen-beneficios__placeholder {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  background: var(--awen-light-bg, #f4e8e1) !important;
+  border-radius: var(--_ben-radio-img, 16px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.awen-beneficios__tag {
+  display: inline-block !important;
+  align-self: flex-start !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--_ben-tag, #6e4b35) !important;
+  border: 1.5px solid var(--_ben-tag, #6e4b35) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  margin-bottom: 20px !important;
+  background: var(--_ben-bg, #fcf3ed) !important;
+  box-shadow:
+    3px 3px 8px rgba(110, 75, 53, 0.08),
+    -2px -2px 6px rgba(255, 250, 245, 0.65) !important;
+}
+
+.awen-beneficios__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(24px, 3.5vw, 34px) !important;
+  font-weight: 700 !important;
+  color: var(--_ben-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+}
+
+.awen-beneficios__subtitulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--_ben-subtitulo, #936047) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 32px !important;
+}
+
+.awen-beneficios__lista {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--_ben-gap, 20px) !important;
+}
+
+.awen-beneficios__item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  padding-bottom: var(--_ben-gap, 20px) !important;
+  border-bottom: 1px solid var(--_ben-linea, rgba(193, 162, 133, 0.20)) !important;
+}
+
+.awen-beneficios__item:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.awen-beneficios__icono-circulo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: var(--_ben-icono-bg, #f4e8e1) !important;
+  box-shadow:
+    inset 3px 3px 6px rgba(110, 75, 53, 0.12),
+    inset -3px -3px 6px rgba(255, 250, 245, 0.80),
+    2px 2px 5px rgba(110, 75, 53, 0.06),
+    -2px -2px 4px rgba(255, 250, 245, 0.50) !important;
+  margin-top: 2px !important;
+}
+
+.awen-beneficios__icono-svg {
+  width: 20px !important;
+  height: 20px !important;
+  fill: none !important;
+  stroke: var(--_ben-icono, #6e4b35) !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.awen-beneficios__icono-custom {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+}
+
+.awen-beneficios__item-textos {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.awen-beneficios__item-titulo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--_ben-item-titulo, #6e4b35) !important;
+  line-height: 1.3 !important;
+  margin: 0 0 4px !important;
+}
+
+.awen-beneficios__item-texto {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--_ben-item-texto, #936047) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function initBeneficios(sec) {
+    if (!sec || sec._awenBeneficiosInit) return;
+    sec._awenBeneficiosInit = true;
+    sec.querySelectorAll('.awen-beneficios__icono-img').forEach(function (img) {
+      fetch(img.src)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var d = document.createElement('div');
+          d.innerHTML = t.trim();
+          var svg = d.querySelector('svg');
+          if (!svg) return;
+          svg.removeAttribute('width');
+          svg.removeAttribute('height');
+          svg.classList.add('awen-beneficios__icono-svg');
+          img.parentNode.replaceChild(svg, img);
+        });
+    });
+  }
+
+  function initTodos(raiz) {
+    var nodo = raiz || document;
+    var secciones = nodo.querySelectorAll('.awen-beneficios');
+    Array.prototype.forEach.call(secciones, initBeneficios);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTodos(); });
+  } else {
+    initTodos();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target) initTodos(e.target);
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Awen · Beneficios",
+  "tag": "section",
+  "class": "awen-section awen-section--beneficios",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag superior",
+      "default": "TU CALMA, GOTA A GOTA"
+    },
+    {
+      "type": "textarea",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Todo cambia cuando tu cortisol se regula"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Imagen"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen del producto"
+    },
+    {
+      "type": "range",
+      "id": "radio_imagen",
+      "label": "Radio de borde de la imagen",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "posicion_imagen",
+      "label": "Posición de la imagen — escritorio",
+      "options": [
+        { "value": "derecha", "label": "Derecha" },
+        { "value": "izquierda", "label": "Izquierda" }
+      ],
+      "default": "derecha"
+    },
+    {
+      "type": "select",
+      "id": "posicion_imagen_mobile",
+      "label": "Posición de la imagen — móvil",
+      "options": [
+        { "value": "primero", "label": "Primero (arriba de los beneficios)" },
+        { "value": "segundo", "label": "Segundo (debajo de los beneficios)" }
+      ],
+      "default": "segundo"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Sección"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#fcf3ed"
+    },
+    {
+      "type": "color",
+      "id": "color_tag",
+      "label": "Tag",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_titulo",
+      "label": "Título",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_subtitulo",
+      "label": "Subtítulo",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Colores — Beneficios"
+    },
+    {
+      "type": "color",
+      "id": "color_icono",
+      "label": "Ícono",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_icono_fondo",
+      "label": "Fondo del círculo del ícono",
+      "default": "#f4e8e1"
+    },
+    {
+      "type": "color",
+      "id": "color_item_titulo",
+      "label": "Título del beneficio",
+      "default": "#6e4b35"
+    },
+    {
+      "type": "color",
+      "id": "color_item_texto",
+      "label": "Texto del beneficio",
+      "default": "#936047"
+    },
+    {
+      "type": "header",
+      "content": "Línea separadora"
+    },
+    {
+      "type": "color",
+      "id": "color_linea",
+      "label": "Color de la línea",
+      "default": "#e8d6ca"
+    },
+    {
+      "type": "range",
+      "id": "separacion_beneficios",
+      "label": "Separación entre beneficios",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "beneficio",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icono_tipo",
+          "label": "Tipo de ícono",
+          "options": [
+            { "value": "lucide", "label": "Lucide (nombre)" },
+            { "value": "imagen", "label": "Imagen / SVG" }
+          ],
+          "default": "lucide"
+        },
+        {
+          "type": "text",
+          "id": "lucide_icono",
+          "label": "Nombre del ícono Lucide",
+          "default": "leaf",
+          "info": "Ej: leaf, brain, smile, moon, wind, heart, shield-check. Ver todos en lucide.dev"
+        },
+        {
+          "type": "image_picker",
+          "id": "icono_imagen",
+          "label": "Imagen del ícono (si usas imagen/SVG)"
+        },
+        {
+          "type": "text",
+          "id": "titulo_item",
+          "label": "Título",
+          "default": "Beneficio"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion",
+          "label": "Descripción",
+          "default": "Descripción del beneficio para el cliente."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awen · Beneficios",
+      "blocks": [
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono_tipo": "lucide",
+            "lucide_icono": "leaf",
+            "titulo_item": "Regula tu cortisol",
+            "descripcion": "Ayuda a bajar la hormona del estrés y a sacarte del modo alerta."
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono_tipo": "lucide",
+            "lucide_icono": "brain",
+            "titulo_item": "Calma la ansiedad",
+            "descripcion": "Afloja el nudo del pecho y silencia la mente que no para."
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono_tipo": "lucide",
+            "lucide_icono": "smile",
+            "titulo_item": "Reduce el estrés",
+            "descripcion": "Le da a tu cuerpo la cuerda que el día a día te quita."
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono_tipo": "lucide",
+            "lucide_icono": "moon",
+            "titulo_item": "Duermes mejor",
+            "descripcion": "Te ayuda a dormir corrido y a despertar descansada, sin el corazón a mil."
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono_tipo": "lucide",
+            "lucide_icono": "wind",
+            "titulo_item": "Menos hinchazón",
+            "descripcion": "Al bajar el cortisol, notas el abdomen y el rostro más ligeros."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

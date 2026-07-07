@@ -1,0 +1,221 @@
+{%- assign s = section.settings -%}
+
+<section class="awen-contacto-form awen-contacto-form--{{ section.id }}">
+  <div class="awen-contacto-form__contenedor">
+
+    {% if s.titulo != blank %}
+      <h2 class="awen-contacto-form__titulo">{{ s.titulo }}</h2>
+    {% endif %}
+    {% if s.apoyo != blank %}
+      <p class="awen-contacto-form__apoyo">{{ s.apoyo }}</p>
+    {% endif %}
+
+    <div class="awen-contacto-form__form-wrap">
+      {%- form 'contact', id: 'ContactForm' -%}
+        {% if form.posted_successfully? %}
+          <div class="awen-contacto-form__exito">
+            <p>{{ s.mensaje_exito }}</p>
+          </div>
+        {% endif %}
+
+        {% if form.errors %}
+          <div class="awen-contacto-form__error">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="awen-contacto-form__campo">
+          <label for="ContactForm-name">{{ s.label_nombre }}</label>
+          <input type="text" id="ContactForm-name" name="contact[name]" value="{{ form.name }}" required>
+        </div>
+
+        <div class="awen-contacto-form__campo">
+          <label for="ContactForm-email">{{ s.label_email }}</label>
+          <input type="email" id="ContactForm-email" name="contact[email]" value="{{ form.email }}" required autocapitalize="off">
+        </div>
+
+        <div class="awen-contacto-form__campo">
+          <label for="ContactForm-phone">{{ s.label_telefono }}</label>
+          <input type="tel" id="ContactForm-phone" name="contact[phone]" value="{{ form.phone }}">
+        </div>
+
+        <div class="awen-contacto-form__campo">
+          <label for="ContactForm-body">{{ s.label_mensaje }}</label>
+          <textarea id="ContactForm-body" name="contact[body]" rows="5" required>{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="awen-contacto-form__boton">{{ s.boton_texto }}</button>
+      {%- endform -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awen-contacto-form--{{ section.id }} {
+    --_cf-bg: {{ s.color_fondo }};
+    --_cf-titulo: {{ s.color_titulo }};
+    --_cf-texto: {{ s.color_texto }};
+    --_cf-pt: {{ s.padding_top }}px;
+    --_cf-pb: {{ s.padding_bottom }}px;
+  }
+</style>
+
+{% stylesheet %}
+.awen-contacto-form {
+  width: 100% !important;
+  background: var(--_cf-bg, #f4e8e1) !important;
+  padding: var(--_cf-pt, 64px) 20px var(--_cf-pb, 64px) !important;
+}
+
+.awen-contacto-form__contenedor {
+  max-width: 580px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.awen-contacto-form__titulo {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(22px, 3vw, 30px) !important;
+  font-weight: 700 !important;
+  color: var(--_cf-titulo, #6e4b35) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 8px !important;
+}
+
+.awen-contacto-form__apoyo {
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  color: var(--_cf-texto, #936047) !important;
+  line-height: 1.5 !important;
+  margin: 0 0 32px !important;
+}
+
+.awen-contacto-form__form-wrap {
+  width: 100% !important;
+  text-align: left !important;
+}
+
+.awen-contacto-form__campo {
+  margin-bottom: 18px !important;
+}
+
+.awen-contacto-form__campo label {
+  display: block !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--_cf-titulo, #6e4b35) !important;
+  margin-bottom: 6px !important;
+}
+
+.awen-contacto-form__campo input,
+.awen-contacto-form__campo textarea {
+  width: 100% !important;
+  padding: 12px 16px !important;
+  border: 1px solid rgba(193, 162, 133, 0.25) !important;
+  border-radius: 12px !important;
+  background: #fcf3ed !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  color: #6e4b35 !important;
+  box-shadow:
+    inset 2px 2px 5px rgba(110, 75, 53, 0.06),
+    inset -2px -2px 5px rgba(255, 250, 245, 0.60) !important;
+  transition: border-color 260ms ease, box-shadow 260ms ease !important;
+  outline: none !important;
+}
+
+.awen-contacto-form__campo input::placeholder,
+.awen-contacto-form__campo textarea::placeholder {
+  color: #c1a285 !important;
+}
+
+.awen-contacto-form__campo input:focus,
+.awen-contacto-form__campo textarea:focus {
+  border-color: #6e4b35 !important;
+  box-shadow:
+    inset 2px 2px 4px rgba(110, 75, 53, 0.04),
+    inset -2px -2px 4px rgba(255, 250, 245, 0.50),
+    0 0 0 2px rgba(110, 75, 53, 0.12) !important;
+}
+
+.awen-contacto-form__campo textarea {
+  resize: vertical !important;
+  min-height: 120px !important;
+}
+
+.awen-contacto-form__boton {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 14px 32px !important;
+  background: #6e4b35 !important;
+  color: #fcf3ed !important;
+  font-family: var(--font-body, inherit) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-decoration: none !important;
+  border-radius: 999px !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow:
+    0 8px 20px rgba(60, 38, 22, 0.22),
+    inset 0 1px 0 rgba(255, 250, 245, 0.15) !important;
+  transition: transform 260ms ease, box-shadow 260ms ease !important;
+}
+
+.awen-contacto-form__boton:hover {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 10px 24px rgba(60, 38, 22, 0.26),
+    inset 0 1px 0 rgba(255, 250, 245, 0.20) !important;
+}
+
+.awen-contacto-form__exito {
+  background: #e8ffde !important;
+  color: #3d6b2e !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  margin-bottom: 20px !important;
+}
+
+.awen-contacto-form__error {
+  background: #fde8e8 !important;
+  color: #a85a4a !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  margin-bottom: 20px !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Awen · Contacto formulario",
+  "tag": "section",
+  "class": "awen-section awen-section--contacto-form",
+  "settings": [
+    { "type": "textarea", "id": "titulo", "label": "Título", "default": "¿Prefieres dejarnos un mensaje?" },
+    { "type": "textarea", "id": "apoyo", "label": "Apoyo", "default": "Cuéntanos y te respondemos a tu correo lo antes posible." },
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "label_nombre", "label": "Label nombre", "default": "Nombre" },
+    { "type": "text", "id": "label_email", "label": "Label email", "default": "Correo electrónico" },
+    { "type": "text", "id": "label_telefono", "label": "Label teléfono", "default": "Número de teléfono" },
+    { "type": "text", "id": "label_mensaje", "label": "Label mensaje", "default": "Mensaje" },
+    { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Enviar mensaje" },
+    { "type": "textarea", "id": "mensaje_exito", "label": "Mensaje de éxito", "default": "¡Gracias! Hemos recibido tu mensaje y te responderemos muy pronto. 🌿" },
+    { "type": "header", "content": "Colores y espaciado" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#f4e8e1" },
+    { "type": "color", "id": "color_titulo", "label": "Título", "default": "#6e4b35" },
+    { "type": "color", "id": "color_texto", "label": "Texto", "default": "#936047" },
+    { "type": "range", "id": "padding_top", "label": "Superior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Inferior", "min": 0, "max": 148, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Awen · Contacto formulario" }]
+}
+{% endschema %}
